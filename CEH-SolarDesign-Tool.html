@@ -37,6 +37,43 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 .map-mode-badge{position:absolute;top:12px;right:12px;z-index:1000;font-family:var(--mono);font-size:11px;padding:5px 12px;border-radius:4px;background:rgba(13,15,18,.85);border:1px solid var(--border2);color:var(--text2);backdrop-filter:blur(4px);pointer-events:none}
 
 .lay-measure-control{position:relative}
+.lay-shade-card{margin-top:12px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:6px}
+.lay-shade-status{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:6px;min-height:14px}
+.lay-shade-status.err{color:var(--red)}
+.lay-shade-pct{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--amber);margin-top:8px;line-height:1.1}
+.lay-shade-break{font-family:var(--mono);font-size:10px;color:var(--text2);margin-top:4px}
+.lay-shade-meta{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px}
+.lay-shade-warn{font-size:10px;color:var(--amber);margin-top:6px;line-height:1.4}
+.lay-shade-stale{font-size:10px;color:var(--amber);margin-top:6px;font-weight:600}
+.lay-shade-applied{font-family:var(--mono);font-size:10px;color:var(--teal);margin-top:6px}
+.lay-shade-note{font-size:10px;color:var(--text3);margin-top:8px;line-height:1.5}
+#lay-shadow-toggle-btn.on{border-color:var(--amber)!important;color:var(--amber)!important}
+.ref-img-handle{box-sizing:border-box;background:#fff;border:2px solid #3b82f6;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.ref-img-handle:hover{background:#dbeafe}
+.ref-img-handle.corner{width:12px;height:12px;border-radius:2px;cursor:nwse-resize}
+.ref-img-handle.edge{width:10px;height:10px;border-radius:50%;border-color:#14b8a6;cursor:ew-resize}
+.ref-img-handle.rot{width:20px;height:20px;border-radius:50%;border-color:#f59e0b;cursor:grab;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#b45309;font-weight:700}
+.ref-img-toolbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1000;display:none;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:calc(100% - 230px);padding:8px 12px;background:rgba(13,15,18,.92);border:1px solid var(--border2);border-radius:8px;backdrop-filter:blur(4px);font-size:11px;color:var(--text2)}
+.ref-img-toolbar label{display:flex;align-items:center;gap:4px;color:var(--text3);font-weight:600;white-space:nowrap}
+.ref-img-toolbar input[type=number]{width:64px;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:3px 6px;border-radius:4px;font-family:var(--mono);font-size:11px}
+.ref-img-toolbar input[type=range]{width:84px}
+.ref-img-toolbar button{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);border-radius:4px;padding:4px 9px;font-size:11px;cursor:pointer}
+.ref-img-toolbar button:hover{background:var(--bg4);color:var(--text)}
+.ref-img-toolbar .rit-danger{color:var(--red);border-color:rgba(239,68,68,.4)}
+.ref-img-toolbar .rit-done{background:var(--accent);border-color:var(--accent);color:#fff}
+.rit-name{font-weight:700;color:var(--text);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rit-hint{flex-basis:100%;font-size:10px;color:var(--text3)}
+.ref-img-row{display:flex;align-items:center;gap:8px;padding:5px 8px;background:var(--bg3);border:1px solid transparent;border-radius:4px;margin-bottom:3px;font-family:var(--mono);font-size:10px}
+.ref-img-row.sel{border-color:var(--accent)}
+.ref-img-row img{width:26px;height:26px;object-fit:cover;border-radius:3px;flex-shrink:0}
+.ref-img-row input[type=text]{flex:1;min-width:0;background:transparent;border:1px solid transparent;color:var(--teal);font-family:var(--mono);font-size:10px;padding:2px 4px;border-radius:3px}
+.ref-img-row input[type=text]:hover,.ref-img-row input[type=text]:focus{border-color:var(--border2);background:var(--bg2);outline:none}
+.ref-img-row .rir-size{color:var(--text3);flex-shrink:0}
+.ref-img-row button{background:none;border:none;color:var(--text2);cursor:pointer;font-size:12px;padding:0 4px;flex-shrink:0}
+.ref-img-row button:hover{color:var(--text)}
+.ref-img-row button.rir-x{color:var(--red)}
+.lay-obs-vertex{width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #ef4444;box-shadow:0 0 0 1px rgba(0,0,0,.45);cursor:move}
+.lay-obs-vertex:hover{background:#fecaca}
 .lay-measure-menu{display:none;position:absolute;left:100%;top:0;margin-left:4px;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4);white-space:nowrap;z-index:1001}
 .lay-measure-menu.open{display:block}
 .lay-measure-menu-item{padding:8px 14px;font-size:12px;color:var(--text2);cursor:pointer}
@@ -405,7 +442,7 @@ input[type=range]:focus-visible {
 .kmz-ref-status{font-family:var(--mono);font-size:11px;margin-top:8px;min-height:16px}
 .kmz-ref-status.ok{color:var(--teal)}
 .kmz-ref-status.err{color:var(--red)}
-#kmz-file-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#kmz-file-input,#ref-img-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .kmz-clear-btn{font-family:var(--mono);font-size:10px;color:var(--red);background:none;border:none;cursor:pointer;margin-left:8px;text-decoration:underline}
 
 /* Location map */
@@ -834,6 +871,19 @@ input[type=range]:focus-visible {
     </div>
     <div id="kmz-loaded-list" style="display:none;margin-top:6px"></div>
 
+    <div class="kmz-upload-wrap" id="ref-img-drop-zone"
+         ondragover="event.preventDefault();this.classList.add('drag-over')"
+         ondragleave="this.classList.remove('drag-over')"
+         ondrop="refImgHandleDrop(event)">
+      <input type="file" id="ref-img-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple onchange="Array.from(this.files).forEach(f=>refImgHandleFile(f)); this.value=''">
+      <div class="kmz-upload-label">
+        <strong>Upload reference image</strong> or drag &amp; drop — PNG, JPG, WebP or GIF, multiple files supported<br>
+        Site plan, survey or scanned drawing — click it on the map to move, rotate, scale 1:1 or stretch wide/tall, then trace over it on Site Layout
+      </div>
+      <div class="kmz-ref-status" id="ref-img-status"></div>
+    </div>
+    <div id="ref-img-list" style="display:none;margin-top:6px"></div>
+
     <div class="step-nav"><div></div><button class="btn btn-next" onclick="next(1)">Next →</button></div>
   </div>
 
@@ -845,7 +895,7 @@ input[type=range]:focus-visible {
     <div class="section-divider">System</div>
     <div class="field-grid">
       <div class="field"><label>AC size (kWac) — POI limit</label><input id="ac_size" type="number" value="2000" oninput="bessSyncCoupledTarget();bessUpdateSizing()"></div>
-      <div class="field"><label>System losses (%)<span class="field-indicator" id="losses-indicator"></span></label><input id="losses" type="number" step="0.1" value="16" oninput="layUpdateFieldIndicator('losses')"></div>
+      <div class="field"><label>System losses (%)<span class="field-indicator" id="losses-indicator"></span></label><input id="losses" type="number" step="0.1" value="16" oninput="layUpdateFieldIndicator('losses')"><div class="hint" id="losses-shade-hint">Estimate shading from your layout: Site Layout → ☂ Check shading losses.</div></div>
       <div class="field"><label>Inverter efficiency (%)<span class="field-indicator" id="inv_eff-indicator"></span></label><input id="inv_eff" type="number" step="0.1" value="99.5" oninput="layUpdateFieldIndicator('inv_eff')"></div>
       <div class="field"><label>Albedo<span class="field-indicator" id="albedo-indicator"></span></label><input id="albedo" type="number" step="0.01" value="0.2" oninput="layUpdateFieldIndicator('albedo')"><div class="hint">0.2 = grass, 0.25 = gravel, 0.35 = sand</div></div>
     </div>
@@ -912,6 +962,8 @@ input[type=range]:focus-visible {
         <select id="bess_battery_type" onchange="bessUpdateSizing()">
           <option value="saft">Saft Intensium Flex — 5.1 MWh, 2.5 MW/unit</option>
           <option value="gotion">Gotion GRID 5015 — 5.015 MWh, 2.51 MW/unit</option>
+          <option value="syl85">SYL SU340U85K — 0.34 MWh, 0.085 MW/unit (12/container)</option>
+          <option value="syl170">SYL SU340U170K — 0.34 MWh, 0.17 MW/unit (12/container)</option>
         </select>
       </div>
       <div class="field"><label>PCS / Inverter</label>
@@ -1023,6 +1075,7 @@ input[type=range]:focus-visible {
             <button class="lay-tbtn" onclick="layStartDrawObstruction('line')" style="color:var(--red);border-color:rgba(239,68,68,.4)">⛔ Obstruction (Line)</button>
           </div>
           <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:5px">Obstructions (red) push tables past them instead of removing them — as long as they still fit. Each can have its own setback distance, set below.</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px">Click an obstruction on the map to edit it: drag a vertex to reshape, right-click a vertex to delete it, right-click an edge to add one. Drag the shape itself to move it. Esc or a click on empty map finishes.</div>
           <div id="lay-obstruction-list" style="margin-top:6px"></div>
           <div class="lay-field" style="margin-top:10px">
             <label>Setback (ft) <span style="font-weight:400;color:var(--text3);font-size:9px">optional — inset from the drawn boundary</span></label>
@@ -1133,6 +1186,23 @@ input[type=range]:focus-visible {
           <div class="lay-stat"><div class="lay-stat-label">Modules</div><div class="lay-stat-val" id="lay-s-mods">—</div></div>
           <div class="lay-stat"><div class="lay-stat-label">DC kWp</div><div class="lay-stat-val" id="lay-s-dc">—</div></div>
           <div class="lay-stat"><div class="lay-stat-label">GCR</div><div class="lay-stat-val" id="lay-s-gcr">—</div></div>
+        </div>
+
+        <div class="lay-shade-card" id="lay-shade-card">
+          <div class="gcr-sweep-title" style="margin-bottom:6px">Shading loss estimate</div>
+          <button class="lay-btn lay-btn-sec" id="lay-shade-btn" onclick="layCheckShadeLoss()">☂ Check shading losses</button>
+          <div class="lay-shade-status" id="lay-shade-status"></div>
+          <div id="lay-shade-result" style="display:none">
+            <div class="lay-shade-pct" id="lay-shade-pct">—</div>
+            <div class="lay-shade-break" id="lay-shade-break"></div>
+            <div class="lay-shade-meta" id="lay-shade-meta"></div>
+            <div class="lay-shade-warn" id="lay-shade-warn" style="display:none"></div>
+            <div class="lay-shade-stale" id="lay-shade-stale" style="display:none">Layout changed — check again.</div>
+            <button class="lay-btn lay-btn-pri" id="lay-shade-apply" onclick="layShadeApplyToLosses()" style="margin-top:8px">Add to System losses</button>
+            <button class="lay-btn lay-btn-sec" id="lay-shade-remove" onclick="layShadeRemoveFromLosses()" style="margin-top:4px;display:none">Remove from System losses</button>
+          </div>
+          <div class="lay-shade-applied" id="lay-shade-applied" style="display:none"></div>
+          <div class="lay-shade-note">Beam shading from rows and from trees, buildings and BESS, weighted by this site's hourly sun. A simple estimate — PVsyst's shading loss will usually be higher.</div>
         </div>
 
         <!-- GCR sweep range — used by analysis -->
@@ -1315,6 +1385,18 @@ function pv2SyncToLayout(){
 const BESS_BATTERIES = {
   saft:   { name:'Saft Intensium Flex', mwhPerUnit:5.1,   mwPerUnit:2.5,    dcOutputs:2, vMin:1160, vMax:1475, widthM:6.1,   depthM:2.9,   heightM:2.4 },
   gotion: { name:'Gotion GRID 5015',    mwhPerUnit:5.015, mwPerUnit:2.5075, dcOutputs:1, vMin:1040, vMax:1497.6, widthM:6.058, depthM:2.438, heightM:2.896 },
+  // SYL — DC-only cabinets (no dedicated inverter, despite the datasheet's
+  // "Nominal AC Power" label), sold individually but deployed 12-per-
+  // container. mwhPerUnit/mwPerUnit/vMin/vMax are per INDIVIDUAL cabinet
+  // (what the sizing math uses); widthM/depthM/heightM are the CONTAINER's
+  // footprint (what actually gets placed on the map) — a container packs
+  // 12 cabinets in a 2-wide x 6-deep grid, edge to edge, using each
+  // cabinet's own datasheet dimensions (1.473 x 2.328 x 1.390m, W x H x D).
+  // unitsPerContainer drives the grouping in layBessComputeAutoLayout().
+  syl85:  { name:'SYL SU340U85K',  mwhPerUnit:0.34048, mwPerUnit:0.085, dcOutputs:1, vMin:1064, vMax:1368,
+            unitsPerContainer:12, widthM:2.946, depthM:8.34, heightM:2.328 },
+  syl170: { name:'SYL SU340U170K', mwhPerUnit:0.34048, mwPerUnit:0.170, dcOutputs:1, vMin:1064, vMax:1368,
+            unitsPerContainer:12, widthM:2.946, depthM:8.34, heightM:2.328 },
 };
 const BESS_PCS = {
   cab1000: { name:'CAB1000 (600V)',        mwPerUnit:1.304, maxDcInputMw:2.1,  eff:0.988, vMin:951,  vMax:1500, widthM:1.0,   depthM:1.744, heightM:2.281 },
@@ -1436,15 +1518,23 @@ function bessCalcSizing(){
   //   aggregate battery outputs down onto fewer, larger PCS inputs.
   const pcsUnitsByAc = Math.ceil(acMw / pcs.mwPerUnit);
   const pcsUnitsByCoupling = couplingTargetDcMw !== null ? Math.ceil(couplingTargetDcMw / effectivePowerPerOutput) : 0;
-  const pcsBaseline1to1 = battUnits;                  // one PCS per battery unit — the default floor
-  const pcsMaxAvailable = battUnits * batt.dcOutputs; // absolute ceiling — every output wired
+  // For batteries packaged into fixed-count containers (e.g. SYL, 12
+  // individual cabinets sharing one container-level DC connection), PCS
+  // pairing happens at the CONTAINER level, not per individual battery —
+  // a container has one output out to a single PCS by default, not each
+  // of the 12 cabinets inside it separately. batt.unitsPerContainer is
+  // undefined for Saft/Gotion, so this is a no-op there (pairing count =
+  // battUnits directly, exactly as before).
+  const pcsPairingUnits = batt.unitsPerContainer ? Math.ceil(battUnits / batt.unitsPerContainer) : battUnits;
+  const pcsBaseline1to1 = pcsPairingUnits;                  // one PCS per battery unit (or per container) — the default floor
+  const pcsMaxAvailable = pcsPairingUnits * batt.dcOutputs; // absolute ceiling — every output wired
   const pcsUnits = combinerUsed
     ? pcsUnitsByAc
     : Math.min(pcsMaxAvailable, Math.max(pcsBaseline1to1, pcsUnitsByAc, pcsUnitsByCoupling));
   const pcsBindingConstraint = combinerUsed
     ? 'AC target (combiner in use)'
     : pcsUnits <= pcsBaseline1to1
-      ? '1:1 baseline (one PCS per battery)'
+      ? (batt.unitsPerContainer ? '1:1 baseline (one PCS per container)' : '1:1 baseline (one PCS per battery)')
       : pcsUnits >= pcsMaxAvailable
         ? 'capped at available outputs — target not fully reachable, add battery units'
         : (pcsUnitsByCoupling > pcsUnitsByAc ? 'DC coupling target (2nd output engaged)' : 'AC target (2nd output engaged on some units)');
@@ -1501,12 +1591,18 @@ function bessUpdateSizing(){
     [`Retention @ year ${r.year}`, `${(r.retention*100).toFixed(1)}%`],
     ['Required DC MWh (BOL)', r.requiredDcMwhBOL.toFixed(1)],
     ['Battery units', `${r.battUnits} (energy: ${r.energyUnits}, power: ${r.powerUnits}${r.couplingUnits ? ', coupling: '+r.couplingUnits : ''})`],
+  ];
+  if(r.batt.unitsPerContainer){
+    const containers = Math.ceil(r.battUnits / r.batt.unitsPerContainer);
+    rows.push(['Containers', `${containers} (${r.batt.unitsPerContainer}/container — ${r.battUnits} batteries rounds up to ${containers * r.batt.unitsPerContainer} capacity)`]);
+  }
+  rows.push(
     ['PCS units', `${r.pcsUnits} (binding: ${r.pcsBindingConstraint})`],
     ['Actual installed DC', `${r.actualInstalledDcMwh.toFixed(1)} MWh / ${r.actualInstalledDcMw.toFixed(2)} MW`],
     ['Actual installed AC', `${r.actualInstalledAcMw.toFixed(2)} MW`],
     ['Meets AC target?', r.meetsAcTarget ? '✓ Yes' : '✗ No — increase battery/PCS units'],
     ['DC voltage compatible?', r.voltageCompatible ? '✓ Yes' : '✗ No — battery/PCS voltage windows do not overlap'],
-  ];
+  );
   if(r.derated) rows.push(['Derating applied', `Battery output exceeds PCS DC input — capped to ${(Math.min(r.pcs.maxDcInputMw, r.pcs.mwPerUnit/r.pcs.eff)).toFixed(2)} MW/output`]);
   if(r.dcInputCapped) rows.push(['DC input capped', `Battery nameplate (${r.nameplateInstalledDcMw.toFixed(2)} MW) exceeds what ${r.pcsUnits} × ${r.pcs.name} can accept as DC input (${r.pcsAggregateDcInputMw.toFixed(2)} MW) — capped to the latter`]);
   if(r.couplingTargetDcMw !== null){
@@ -1609,7 +1705,19 @@ function layBessComputeAutoLayout(){
     return { items, w: cols*w+(cols-1)*BESS_UNIT_GAP_M, h: rows*h+(rows-1)*BESS_UNIT_GAP_M };
   }
 
-  const battZone = gridZone(r.battUnits, r.batt.widthM, r.batt.depthM, r.batt.name, 'battery');
+  // SYL-style batteries are individually sized/priced but deployed in
+  // fixed-count containers — round the individual count up to whole
+  // containers and place ONE footprint per container (using the
+  // container's own dimensions), not one footprint per individual battery.
+  // Saft/Gotion have no unitsPerContainer, so this is a no-op for them —
+  // battery count and footprint count stay identical, as before.
+  const battFootprintCount = r.batt.unitsPerContainer
+    ? Math.ceil(r.battUnits / r.batt.unitsPerContainer)
+    : r.battUnits;
+  const battLabel = r.batt.unitsPerContainer
+    ? `${r.batt.name} container` // e.g. "SYL SU340U85K container 1" — each holds up to unitsPerContainer batteries
+    : r.batt.name;
+  const battZone = gridZone(battFootprintCount, r.batt.widthM, r.batt.depthM, battLabel, 'battery');
   const pcsZone  = gridZone(r.pcsUnits,  r.pcs.widthM,  r.pcs.depthM,  r.pcs.name,  'pcs');
   const pcsItemsShifted = pcsZone.items.map(it => ({ ...it, localY: it.localY + battZone.h + (battZone.h>0?BESS_ZONE_GAP_M:0) }));
   const allItems = [...battZone.items, ...pcsItemsShifted];
@@ -1685,9 +1793,14 @@ function layBessResetPlacement(){
   if(cfgWrap) cfgWrap.style.display = 'none';
   const threeDBtn = document.getElementById('lay3d-toggle-btn');
   if(threeDBtn && !(layTableRects && layTableRects.length)) threeDBtn.style.display = 'none';
+  layGeometryChanged();
 }
 
 function layBessRenderPlacement(){
+  _layBessRenderPlacementImpl();
+  if(!layBessDragMode) layGeometryChanged();   // not on every frame of a drag — layBessEndDrag does it once at the end
+}
+function _layBessRenderPlacementImpl(){
   if(!layMap) return;
   if(layBessLayerGroup){ layMap.removeLayer(layBessLayerGroup); layBessLayerGroup = null; }
   if(!layBessPlacement) return;
@@ -1867,6 +1980,7 @@ function layBessEndDrag(){
   // Sync 3D on completion, not during every mousemove — a 3D rebuild
   // refetches aerial imagery, too expensive to do continuously while dragging.
   if(typeof lay3D !== 'undefined' && lay3D && lay3D.active) lay3DBuildScene();
+  layGeometryChanged();
 }
 
 // ── BESS block configuration popup ──────────────────────────
@@ -2103,6 +2217,36 @@ let layStartOffsetFt = 0;   // nudges the aligned grid start position (ft) — S
 let layRowBandOffsetFt = 0; // FT only — nudges the N/S row-band start position (2nd axis)
 let layInited = false;
 let _layDrawing = false;
+// Obstruction vertex editing (see "Obstruction editing" block further down)
+let layObsEditing = null;         // obstruction entry currently showing its vertex handles
+let layObsVertexGroup = null;     // L.layerGroup holding the handle markers
+let layObsVertexMarkers = [];     // same markers, index-aligned with layObsEditing.latlngs
+let _layObsDrag = null;           // in-progress whole-shape press/drag, shared by every obstruction
+let _layObsLastClickEvt = null;   // DOM click already handled by an obstruction (so the map doesn't deselect on it)
+let _layObsHandlersBound = false;
+// Reference images (see "Reference images" block near the KMZ code)
+let refImages = [];                // [{id,name,dataUrl,natW,natH,centerLat,centerLng,widthM,heightM,rotationDeg,opacity,visible,keepAspect,layer}]
+let refImgSelected = null;         // image currently showing handles + toolbar
+let refImgHandleGroup = null;      // L.layerGroup: outline, rotate stem, handle markers
+let refImgHandleMarkers = {};      // key -> marker
+let refImgOutline = null, refImgStem = null;
+let _refImgOp = null;              // in-progress press / move / scale / stretch / rotate
+let _refImgSwallowClick = false;   // a drag just ended: the browser's trailing click must not reach the map
+let _refImgHandlersBound = false;
+let _refImgSeq = 0;
+// 2D ground shadows (see "2D ground shadows" section)
+let layShadowsOn = false;          // the ☀ Shadows toggle
+let layShadowLayer = null;         // ONE polygon holding every shadow ring
+let layShadowRenderer = null;
+let _layShadowRaf = null;
+let _layMapMode = null;            // 'location' | 'layout' | 'view' — mirrored from setMapMode
+let _layShadowTrayObs = null;      // keeps the date/time bar above the results tray as it opens/closes
+// Shading loss estimate (see "Shading loss estimate" section)
+let layLastGCR = null;             // GCR of the layout as last generated (set by layUpdateStats)
+let layShadeResult = null;         // {pct, rowsPct, objectsPct, tables, sampled, stale, ...} from the last check
+let layShadeApplied = null;        // the % currently ADDED to System losses by this feature (null = none)
+let _layShadeRunning = false;
+let _layShadeWeightsCache = null;  // last PVWatts irradiance fetch, keyed by the inputs that shape it
 let _sweepRan = false;     // true after sweep has run at least once
 
 
@@ -2184,9 +2328,9 @@ function initLayoutMap(){
     layMeasureCtrlOnMap = true;
   }
 
-  layMap.on('draw:drawstart', () => { _layDrawing = true; });
+  layMap.on('draw:drawstart', () => { _layDrawing = true; layDeselectObstruction(); refImgDeselect(); });
   layMap.on('draw:drawstop',  () => { _layDrawing = false; });
-  layMap.on('draw:editstart', () => { _layDrawing = true; });
+  layMap.on('draw:editstart', () => { _layDrawing = true; layDeselectObstruction(); refImgDeselect(); });
   layMap.on('draw:editstop',  () => { _layDrawing = false; });
 
   layMap.on(L.Draw.Event.CREATED, e => {
@@ -2235,8 +2379,8 @@ function initLayoutMap(){
   });
 
   // Only the boundary lives in layDrawnItems now, so Edit/Delete only ever
-  // apply to it — obstructions are drag-only (see layMakeObstructionDraggable)
-  // and removed individually via the sidebar list.
+  // apply to it — obstructions have their own click-to-edit vertex handling
+  // (see "Obstruction editing" below) and are removed via the sidebar list.
   layMap.on(L.Draw.Event.EDITED, e => {
     _layDrawing = false;
     e.layers.eachLayer(l => {
@@ -2269,6 +2413,7 @@ function initLayoutMap(){
 // loading a saved project (which may happen before Step 3's map layers exist).
 // Safe to call anytime; no-ops if the map/layers aren't ready yet.
 function layRedrawFromState(){
+  layDeselectObstruction(); // obstruction layers are about to be rebuilt
   if(!layMap || !layDrawnItems || !layObstructionGroup) return;
 
   if(layBoundaryLatLngs && layBoundaryLatLngs.length >= 3 && !layBoundaryLayer){
@@ -2567,49 +2712,258 @@ function layColSpansAtX(cx,poly){ const ys=[]; for(let i=0;i<poly.length;i++){co
 //   layMaxStrings down to 1 to fill partial space.
 // FT: fill = center(aligned)/left(push east)/right(push west).
 // ── Boundary / Obstruction draw triggers ─────────────────
-// ── Whole-shape drag for obstructions ─────────────────────
-// Leaflet.draw's built-in editing only supports per-vertex dragging (reshape).
-// This adds simple whole-polygon translation via native mouse events —
-// click and drag anywhere on the fill to move it, without pulling in an
-// extra plugin. Only updates the visual position during drag (cheap);
-// regenerates the actual layout once on mouseup.
-function layMakeObstructionDraggable(layer){
-  let dragging = false, startLatLng = null, origLatLngs = null;
+// ── Obstruction editing: select, move, reshape ────────────────────────────
+// Click an obstruction to select it — its vertices appear as draggable
+// handles (click it again, click empty map, or press Esc to finish).
+// While selected:
+//   • drag a handle to reshape the obstruction
+//   • right-click a handle to delete that vertex
+//   • right-click an edge to add a vertex there
+// Click-and-hold on the shape body still moves the whole thing. A press only
+// counts as a drag once the pointer travels LAY_OBS_DRAG_PX, so a plain click
+// selects without kicking off a layout regeneration (the old per-obstruction
+// handler regenerated on every mouseup, and registered its own permanent
+// map listeners for every obstruction ever created — this shares one set).
+const LAY_OBS_DRAG_PX = 4;           // pointer travel before a press counts as a drag
+const LAY_OBS_EDGE_HIT_PX = 14;      // how close a right-click must land to an edge to add a vertex
+const LAY_OBS_MIN_VERTEX_GAP_PX = 6; // don't add a vertex this close to an existing one
 
-  // Polygons store latlngs nested one level ([0] = the ring); polylines are flat.
-  function getFlatLatLngs(){
-    const raw = layer.getLatLngs();
-    return Array.isArray(raw[0]) ? raw[0] : raw;
+// Polygons store latlngs nested one level ([0] = the ring); polylines are flat.
+function layObsFlat(layer){
+  const raw = layer.getLatLngs();
+  return Array.isArray(raw[0]) ? raw[0] : raw;
+}
+function layObsSetFlat(layer, latlngs){
+  const raw = layer.getLatLngs();
+  if(Array.isArray(raw[0])) layer.setLatLngs([latlngs]); else layer.setLatLngs(latlngs);
+}
+function layObsMinVertices(type){ return type === 'line' ? 2 : 3; }
+function layObsIsDrag(startPt, pt){
+  const dx = pt.x - startPt.x, dy = pt.y - startPt.y;
+  return dx*dx + dy*dy >= LAY_OBS_DRAG_PX*LAY_OBS_DRAG_PX;
+}
+// Closest point on an outline to (px,py), in pixel space. pts = [{x,y}];
+// closed = polygon (includes the last->first edge), false = open line.
+// Returns {segIdx, dist, x, y, alongPx, remainPx} for the nearest edge — the
+// new vertex belongs at index segIdx+1 — or null if there are no edges.
+function layObsNearestEdge(pts, closed, px, py){
+  const n = pts.length, segCount = closed ? n : n - 1;
+  let best = null;
+  for(let i = 0; i < segCount; i++){
+    const a = pts[i], b = pts[(i+1) % n];
+    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx*dx + dy*dy;
+    let t = len2 > 0 ? ((px - a.x)*dx + (py - a.y)*dy) / len2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    const x = a.x + t*dx, y = a.y + t*dy;
+    const dist = Math.hypot(px - x, py - y);
+    if(!best || dist < best.dist){
+      const len = Math.sqrt(len2);
+      best = { segIdx:i, dist, x, y, alongPx:t*len, remainPx:(1-t)*len };
+    }
   }
-  function setFlatLatLngs(latlngs){
-    const raw = layer.getLatLngs();
-    if(Array.isArray(raw[0])) layer.setLatLngs([latlngs]); else layer.setLatLngs(latlngs);
+  return best;
+}
+
+function layObsStatus(msg){
+  const el = document.getElementById('lay-status');
+  if(el) el.textContent = msg;
+}
+function layObsBaseStyle(obs){
+  return { color:'#ef4444', weight: obs.type === 'line' ? 3 : 2, dashArray:'6 3' };
+}
+function layObsSelectedStyle(obs){
+  return { color:'#fb7185', weight: obs.type === 'line' ? 4 : 3, dashArray:null }; // solid = "in edit mode"
+}
+
+function laySelectObstruction(obs){
+  if(!obs || !obs.leafletLayer || !layMap) return;
+  if(layObsEditing === obs) return;
+  layDeselectObstruction();
+  if(typeof refImgDeselect === 'function') refImgDeselect(); // one thing being edited at a time
+  layObsEditing = obs;
+  obs.leafletLayer.setStyle(layObsSelectedStyle(obs));
+  layObsRenderVertices();
+  layObsStatus(`Editing "${obs.name}" — drag a vertex to reshape · right-click a vertex to delete · right-click an edge to add one · Esc to finish`);
+}
+
+function layDeselectObstruction(){
+  const obs = layObsEditing;
+  layObsEditing = null;
+  layObsVertexMarkers = [];
+  if(layObsVertexGroup) layObsVertexGroup.clearLayers();
+  if(obs && obs.leafletLayer) obs.leafletLayer.setStyle(layObsBaseStyle(obs));
+}
+
+function layToggleObstructionSelection(obs){
+  if(layObsEditing === obs) layDeselectObstruction(); else laySelectObstruction(obs);
+}
+
+function layObsRenderVertices(){
+  if(!layMap) return;
+  if(!layObsVertexGroup) layObsVertexGroup = L.layerGroup();
+  if(!layMap.hasLayer(layObsVertexGroup)) layObsVertexGroup.addTo(layMap);
+  layObsVertexGroup.clearLayers();
+  layObsVertexMarkers = [];
+  const obs = layObsEditing;
+  if(!obs) return;
+
+  obs.latlngs.forEach((p, i) => {
+    const m = L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className:'lay-obs-vertex', iconSize:[14,14], iconAnchor:[7,7] }),
+      draggable:true, keyboard:false, zIndexOffset:1000,
+      title:'Drag to move · right-click to delete',
+    });
+    // Live: keep obs.latlngs and the drawn shape tracking the handle. The
+    // expensive part (layout regeneration) waits for dragend.
+    m.on('drag', ev => {
+      const ll = ev.target.getLatLng();
+      obs.latlngs[i] = { lat:ll.lat, lng:ll.lng };
+      layObsSetFlat(obs.leafletLayer, obs.latlngs.map(q => L.latLng(q.lat, q.lng)));
+    });
+    m.on('dragend', () => {
+      layBindObstructionTooltip(obs.leafletLayer, obs.latlngs, obs.type); // perimeter/area changed
+      layObsStatus('Vertex moved — regenerating layout…');
+      layObsRegen();
+    });
+    m.on('contextmenu', ev => {
+      if(ev.originalEvent) L.DomEvent.preventDefault(ev.originalEvent);
+      L.DomEvent.stopPropagation(ev);
+      layObsDeleteVertex(obs, i);
+    });
+    layObsVertexGroup.addLayer(m);
+    layObsVertexMarkers.push(m);
+  });
+}
+
+// Keeps the handles on the vertices while the whole shape is being dragged.
+function layObsSyncVertexPositions(layer){
+  const flat = layObsFlat(layer);
+  layObsVertexMarkers.forEach((m, i) => { if(flat[i]) m.setLatLng(flat[i]); });
+}
+
+// After a structural change (vertex added/deleted): push obs.latlngs back
+// into the drawn layer, refresh the hover tooltip, rebuild the handles.
+function layObsApplyShape(obs){
+  layObsSetFlat(obs.leafletLayer, obs.latlngs.map(p => L.latLng(p.lat, p.lng)));
+  layBindObstructionTooltip(obs.leafletLayer, obs.latlngs, obs.type);
+  if(layObsEditing === obs) layObsRenderVertices();
+  layObsRegen();
+}
+
+function layObsRegen(){
+  if(layBoundaryLatLngs && layBoundaryLatLngs.length > 2) layGenerateLayout(); // also refreshes 3D if it's open
+  else if(typeof lay3D !== 'undefined' && lay3D && lay3D.active) lay3DBuildScene();
+  layGeometryChanged();
+}
+
+function layObsDeleteVertex(obs, idx){
+  const min = layObsMinVertices(obs.type);
+  if(obs.latlngs.length <= min){
+    layObsStatus(`${obs.type === 'line' ? 'A line' : 'An area'} obstruction needs at least ${min} vertices — use ✕ in the list to remove it instead.`);
+    return;
   }
+  obs.latlngs.splice(idx, 1);
+  layObsStatus('Vertex deleted — regenerating layout…');
+  layObsApplyShape(obs);
+}
+
+function layObsAddVertexAt(obs, latlng){
+  if(!layMap || !obs.leafletLayer) return;
+  const pts = obs.latlngs.map(p => layMap.latLngToContainerPoint([p.lat, p.lng]));
+  const click = layMap.latLngToContainerPoint(latlng);
+  const hit = layObsNearestEdge(pts, obs.type !== 'line', click.x, click.y);
+  if(!hit || hit.dist > LAY_OBS_EDGE_HIT_PX){
+    layObsStatus('Right-click directly on an edge to add a vertex.');
+    return;
+  }
+  if(hit.alongPx < LAY_OBS_MIN_VERTEX_GAP_PX || hit.remainPx < LAY_OBS_MIN_VERTEX_GAP_PX){
+    layObsStatus('Too close to an existing vertex — right-click further along the edge.');
+    return;
+  }
+  // Drop it ON the edge (projected point), not where the pointer happened to
+  // be, so adding a vertex never changes the shape until it's dragged.
+  const ll = layMap.containerPointToLatLng(L.point(hit.x, hit.y));
+  obs.latlngs.splice(hit.segIdx + 1, 0, { lat:ll.lat, lng:ll.lng });
+  if(layObsEditing !== obs) laySelectObstruction(obs);
+  layObsStatus('Vertex added — drag it to reshape.');
+  layObsApplyShape(obs);
+}
+
+// One-time map/document listeners shared by every obstruction.
+function layObsBindGlobalHandlers(){
+  if(_layObsHandlersBound || !layMap) return;
+  _layObsHandlersBound = true;
+
+  layMap.on('mousemove', function(e){
+    const d = _layObsDrag;
+    if(!d) return;
+    if(!d.moved){
+      if(!layObsIsDrag(d.startPt, e.containerPoint)) return; // still just a click
+      d.moved = true;
+    }
+    const dLat = e.latlng.lat - d.startLatLng.lat;
+    const dLng = e.latlng.lng - d.startLatLng.lng;
+    layObsSetFlat(d.layer, d.orig.map(ll => L.latLng(ll.lat + dLat, ll.lng + dLng)));
+    if(layObsEditing === d.obs) layObsSyncVertexPositions(d.layer);
+  });
+
+  // Document-level so releasing the button outside the map (over the side
+  // panel, or off-window) still ends the press instead of leaving it stuck.
+  document.addEventListener('mouseup', function(){
+    const d = _layObsDrag;
+    if(!d) return;
+    _layObsDrag = null;
+    layMap.dragging.enable();
+    if(!d.moved){ layToggleObstructionSelection(d.obs); return; } // plain click
+    d.obs.latlngs = layObsFlat(d.layer).map(ll => ({ lat:ll.lat, lng:ll.lng }));
+    if(layObsEditing === d.obs) layObsRenderVertices();
+    layObsStatus('Obstruction moved — regenerating layout…');
+    layObsRegen();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && layObsEditing) layDeselectObstruction();
+  });
+
+  // Click on empty map ends editing — but not the click that just selected
+  // an obstruction (same DOM event bubbles layer -> map).
+  layMap.on('click', function(e){
+    if(_layDrawing) return;
+    if(e.originalEvent && e.originalEvent === _layObsLastClickEvt) return;
+    layDeselectObstruction();
+  });
+}
+
+function layMakeObstructionDraggable(layer){
+  layObsBindGlobalHandlers();
 
   layer.on('mousedown', function(e){
-    dragging = true;
-    startLatLng = e.latlng;
-    origLatLngs = getFlatLatLngs().map(ll=>L.latLng(ll.lat, ll.lng));
+    // Left button only: right-click is for adding vertices and must not
+    // start a drag. Also ignore presses while a draw/edit tool is active.
+    if(_layDrawing || (e.originalEvent && e.originalEvent.button !== 0)) return;
+    const obs = layer._layObsRef;
+    if(!obs) return;
+    _layObsDrag = {
+      obs, layer, moved:false,
+      startLatLng: e.latlng, startPt: e.containerPoint,
+      orig: layObsFlat(layer).map(ll => L.latLng(ll.lat, ll.lng)),
+    };
     layMap.dragging.disable(); // prevent map panning while moving the shape
     L.DomEvent.stopPropagation(e.originalEvent);
   });
 
-  layMap.on('mousemove', function(e){
-    if(!dragging) return;
-    const dLat = e.latlng.lat - startLatLng.lat;
-    const dLng = e.latlng.lng - startLatLng.lng;
-    setFlatLatLngs(origLatLngs.map(ll=>L.latLng(ll.lat+dLat, ll.lng+dLng)));
+  layer.on('click', function(e){
+    _layObsLastClickEvt = e.originalEvent;
+    L.DomEvent.stopPropagation(e);
   });
 
-  layMap.on('mouseup', function(){
-    if(!dragging) return;
-    dragging = false;
-    layMap.dragging.enable();
-    if(layer._layObsRef){
-      layer._layObsRef.latlngs = getFlatLatLngs().map(ll=>({lat:ll.lat,lng:ll.lng}));
-      document.getElementById('lay-status').textContent = 'Obstruction moved — regenerating layout…';
-      layGenerateLayout();
-    }
+  layer.on('contextmenu', function(e){
+    if(_layDrawing) return;
+    const obs = layer._layObsRef;
+    if(!obs) return;
+    if(e.originalEvent) L.DomEvent.preventDefault(e.originalEvent);
+    L.DomEvent.stopPropagation(e);
+    layObsAddVertexAt(obs, e.latlng);
   });
 }
 
@@ -2680,7 +3034,10 @@ function layRenderKmzBoundaryModalList(){
   }
   el.innerHTML = _kmzBoundaryCandidates.map((c,i) => `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--bg3);border-radius:6px;margin-bottom:6px">
-      <span style="font-size:12px;color:${c.used?'var(--teal)':'var(--text2)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.used?'✓ ':''}${c.label} <span style="color:var(--text3)">(${c.fileName})</span></span>
+      <span style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span title="This file's colour on the map" style="width:10px;height:10px;border-radius:2px;background:${c.color};flex-shrink:0"></span>
+        <span style="font-size:12px;color:${c.used?'var(--teal)':'var(--text2)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.used?'✓ ':''}${c.label} <span style="color:var(--text3)">(${c.fileName})</span></span>
+      </span>
       <button class="lay-tbtn" style="padding:4px 10px;font-size:11px;flex-shrink:0" onclick="layUseKmzAsBoundary(${i});layCloseKmzBoundaryModal()">${c.used?'Re-fit':'Use as Boundary'}</button>
     </div>
   `).join('');
@@ -2792,7 +3149,44 @@ function layRenderMeasurement(latlngs, mode){
   shape.bindPopup(label).openPopup(L.latLng(last.lat, last.lng));
 }
 
+// 3D role of an AREA obstruction: 'none' (not drawn in 3D), 'tree' or 'building'. A tree/building is drawn
+// in the 3D view as a plain raised polygon — the drawn shape extruded to heightFt — so the SHADOW it throws on
+// the tables and ground is visible as you move the sun. (Replaces the old per-tree conifer scatter.)
+// Lines can't be raised, so they are always 'none'. Each kind remembers its own height while you flip between them.
+const LAY_OBS_KINDS = ['none','tree','building'];
+const LAY_OBS_HEIGHT_DEFAULT_FT = { tree:40, building:25 };
+const LAY_OBS_HEIGHT_MIN_FT = 1, LAY_OBS_HEIGHT_MAX_FT = 500;
+function layObsKind(o){
+  return o && o.type !== 'line' && (o.kind === 'tree' || o.kind === 'building') ? o.kind : 'none';
+}
+// Older project files flagged trees with a boolean (isTrees) and had no height.
+function layObsKindFromSaved(e){
+  if(e && (e.kind === 'tree' || e.kind === 'building')) return e.kind;
+  return e && e.isTrees ? 'tree' : 'none';
+}
+function layObsHeightFromSaved(e, kind){
+  const h = e ? +e.heightFt : NaN;
+  if(isFinite(h) && h > 0) return Math.min(LAY_OBS_HEIGHT_MAX_FT, Math.max(LAY_OBS_HEIGHT_MIN_FT, h));
+  return LAY_OBS_HEIGHT_DEFAULT_FT[kind] || null;
+}
+// "3 (2 trees, 1 building)" for the PDF summary.
+function layObsCountText(list){
+  const user = list.filter(o => !o.isAutoBess);
+  if(!user.length) return 'None';
+  const trees = user.filter(o => layObsKind(o) === 'tree').length;
+  const bldgs = user.filter(o => layObsKind(o) === 'building').length;
+  const parts = [];
+  if(trees) parts.push(`${trees} tree${trees === 1 ? '' : 's'}`);
+  if(bldgs) parts.push(`${bldgs} building${bldgs === 1 ? '' : 's'}`);
+  return `${user.length}${parts.length ? ' (' + parts.join(', ') + ')' : ''}`;
+}
+function layObsRefresh3D(){
+  if(typeof lay3D !== 'undefined' && lay3D && lay3D.active) lay3DBuildScene();
+  layGeometryChanged();
+}
+
 function layRenderObstructionList(){
+  layGeometryChanged();   // obstructions were added / removed / re-heighted: shadows may change and the shading estimate is out of date
   const el = document.getElementById('lay-obstruction-list');
   if(!el) return;
   const userObs = layObstructions.filter(o => !o.isAutoBess); // BESS setback is auto-managed, not manually edited here
@@ -2802,12 +3196,18 @@ function layRenderObstructionList(){
     const icon = '⛔';
     const label = o.type === 'line' ? 'Line' : 'Area';
     const name = o.name || `Obstruction ${i+1}`;
-    const treesRow = o.type !== 'line' ? `
-      <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
-        <label style="color:var(--text3);font-size:9px;display:flex;align-items:center;gap:4px;cursor:pointer">
-          <input type="checkbox" ${o.isTrees?'checked':''} onchange="laySetObstructionIsTrees(${i}, this.checked)" style="margin:0">
-          🌲 Trees <span style="color:var(--text3);font-weight:400">(renders in 3D view)</span>
-        </label>
+    const kind = layObsKind(o);
+    const fieldStyle = 'background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:2px 5px;border-radius:3px;font-family:var(--mono);font-size:10px';
+    const shadeRow = o.type !== 'line' ? `
+      <div style="display:flex;align-items:center;gap:6px;margin-top:4px" title="Raise this obstruction in the 3D view so it casts a shadow on the site">
+        <label style="color:var(--text3);font-size:9px">3D shading</label>
+        <select onchange="laySetObstructionKind(${i}, this.value)" style="${fieldStyle}">
+          <option value="none"${kind==='none'?' selected':''}>None</option>
+          <option value="tree"${kind==='tree'?' selected':''}>🌲 Tree</option>
+          <option value="building"${kind==='building'?' selected':''}>🏢 Building</option>
+        </select>${kind !== 'none' ? `
+        <label style="color:var(--text3);font-size:9px">Height (ft)</label>
+        <input type="number" value="${Math.round(o.heightFt*10)/10}" min="${LAY_OBS_HEIGHT_MIN_FT}" max="${LAY_OBS_HEIGHT_MAX_FT}" step="1" style="width:56px;${fieldStyle}" onchange="laySetObstructionHeight(${i}, this.value)">` : ''}
       </div>` : '';
     return `<div style="padding:5px 8px;background:var(--bg3);border-radius:4px;margin-bottom:3px;font-family:var(--mono);font-size:10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
@@ -2819,16 +3219,37 @@ function layRenderObstructionList(){
       <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
         <label style="color:var(--text3);font-size:9px">Setback (ft)</label>
         <input type="number" value="${o.setbackFt||0}" min="0" step="1" style="width:56px;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:2px 5px;border-radius:3px;font-family:var(--mono);font-size:10px" onchange="laySetObstructionSetback(${i}, this.value)">
-      </div>${treesRow}
+      </div>${shadeRow}
     </div>`;
   }).join('');
 }
 
-function laySetObstructionIsTrees(idx, checked){
+function laySetObstructionKind(idx, kind){
   const obs = layObstructions[idx];
-  if(!obs) return;
-  obs.isTrees = !!checked;
-  if(typeof lay3D !== 'undefined' && lay3D && lay3D.active) lay3DBuildScene();
+  if(!obs || obs.type === 'line') return;
+  const next = LAY_OBS_KINDS.includes(kind) ? kind : 'none';
+  const prev = layObsKind(obs);
+  if(next === prev) return;
+  obs._heights = obs._heights || {};
+  if(prev !== 'none') obs._heights[prev] = obs.heightFt;            // remember the height you had for the kind you're leaving
+  obs.kind = next;
+  obs.heightFt = next === 'none' ? obs.heightFt
+                                 : (obs._heights[next] || LAY_OBS_HEIGHT_DEFAULT_FT[next]);   // this kind's own height, else its default
+  layRenderObstructionList();   // shows / hides the Height field
+  layObsRefresh3D();
+}
+
+function laySetObstructionHeight(idx, val){
+  const obs = layObstructions[idx];
+  const kind = layObsKind(obs);
+  if(!obs || kind === 'none') return;
+  const h = parseFloat(val);
+  if(isFinite(h) && h > 0){
+    obs.heightFt = Math.min(LAY_OBS_HEIGHT_MAX_FT, Math.max(LAY_OBS_HEIGHT_MIN_FT, h));
+    (obs._heights = obs._heights || {})[kind] = obs.heightFt;
+  }
+  layRenderObstructionList();   // snaps the field back to the real value (invalid input, or clamped to 1-500 ft)
+  layObsRefresh3D();
 }
 
 function laySetObstructionName(idx, val){
@@ -2846,6 +3267,7 @@ function laySetObstructionSetback(idx, val){
 
 function layRemoveObstruction(idx){
   const obs = layObstructions[idx];
+  if(obs && obs === layObsEditing) layDeselectObstruction(); // don't leave orphaned handles behind
   if(obs && obs.leafletLayer) layObstructionGroup.removeLayer(obs.leafletLayer);
   layObstructions.splice(idx,1);
   layRenderObstructionList();
@@ -2853,6 +3275,7 @@ function layRemoveObstruction(idx){
 }
 
 function layClearObstructions(){
+  layDeselectObstruction();
   layObstructions.forEach(o=>{ if(o.leafletLayer) layObstructionGroup.removeLayer(o.leafletLayer); });
   layObstructions = [];
   layRenderObstructionList();
@@ -2929,6 +3352,157 @@ function layInsetPolygon(pts, setback){
   return newPts;
 }
 
+// ── Line obstruction buffer ───────────────────────────────────────────────
+// A line obstruction's setback zone is every point within halfW of the line.
+// It used to be one rectangle per segment, which leaves a wedge of uncovered
+// ground on the OUTSIDE of every bend (the rectangles only meet along the
+// inside). Fix: a round join — a disc of radius halfW — at each interior
+// vertex that bends. Rectangles + discs together are exactly the set of points
+// within halfW of the line, with no gaps. Free ends stay flat, as before.
+//
+// Two outputs from the same geometry:
+//   layLineBufferPieces  — separate convex rectangles/discs. This is what the
+//       exclusion math uses: it measures each polygon independently and unions
+//       the results, so overlapping pieces are fine (one self-overlapping
+//       outline would NOT be — that code uses even-odd crossing).
+//   layLineBufferOutline — ONE simple polygon tracing the union, for a clean,
+//       connected preview. Returns null if that outline would cross itself
+//       (very short segments, or a line that doubles back near itself); the
+//       preview then falls back to drawing the pieces.
+const LAY_BUFFER_ARC_STEP = Math.PI / 12; // 15° per arc segment
+
+function layDedupePts(pts, eps){
+  eps = eps || 1e-6;
+  const out = [];
+  for(const p of pts){
+    const last = out[out.length-1];
+    if(!last || Math.hypot(p.x-last.x, p.y-last.y) > eps) out.push(p);
+  }
+  return out;
+}
+function layLineDirs(p){ // unit direction + length for each segment
+  const u = [], len = [];
+  for(let i=0;i<p.length-1;i++){
+    const dx=p[i+1].x-p[i].x, dy=p[i+1].y-p[i].y, l=Math.hypot(dx,dy);
+    u.push({x:dx/l, y:dy/l}); len.push(l);
+  }
+  return {u, len};
+}
+function layOrientCW(poly){ // consistent winding — only matters for the nonzero-fill preview fallback
+  return layPolygonSignedArea(poly) > 0 ? poly.slice().reverse() : poly;
+}
+
+function layLineBufferPieces(pts, halfW){
+  const p = layDedupePts(pts);
+  if(p.length < 2) return [];
+  const {u} = layLineDirs(p);
+  const pieces = [];
+  for(let i=0;i<u.length;i++){
+    const a=p[i], b=p[i+1], nx=-u[i].y, ny=u[i].x;
+    pieces.push(layOrientCW([
+      {x:a.x+nx*halfW, y:a.y+ny*halfW}, {x:b.x+nx*halfW, y:b.y+ny*halfW},
+      {x:b.x-nx*halfW, y:b.y-ny*halfW}, {x:a.x-nx*halfW, y:a.y-ny*halfW},
+    ]));
+  }
+  const N = Math.round(2*Math.PI / LAY_BUFFER_ARC_STEP);
+  for(let k=1;k<p.length-1;k++){
+    const cr  = u[k-1].x*u[k].y - u[k-1].y*u[k].x;
+    const dot = u[k-1].x*u[k].x + u[k-1].y*u[k].y;
+    if(Math.abs(cr) <= 1e-3 && dot > 0) continue; // straight through — rectangles already meet flush
+    const disc = [];
+    for(let j=0;j<N;j++){
+      const t = 2*Math.PI*j/N;
+      disc.push({x:p[k].x+halfW*Math.cos(t), y:p[k].y+halfW*Math.sin(t)});
+    }
+    pieces.push(layOrientCW(disc));
+  }
+  return pieces;
+}
+
+function layPolyIsSimple(poly){
+  const n = poly.length;
+  const orient = (a,b,c) => (b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x);
+  const E = 1e-9;
+  for(let i=0;i<n;i++){
+    const a=poly[i], b=poly[(i+1)%n];
+    for(let j=i+1;j<n;j++){
+      if((j+1)%n===i || (i+1)%n===j) continue; // adjacent edges share a vertex
+      const c=poly[j], d=poly[(j+1)%n];
+      const o1=orient(a,b,c), o2=orient(a,b,d), o3=orient(c,d,a), o4=orient(c,d,b);
+      if(((o1>E&&o2<-E)||(o1<-E&&o2>E)) && ((o3>E&&o4<-E)||(o3<-E&&o4>E))) return false;
+    }
+  }
+  return true;
+}
+
+function layLineBufferOutline(pts, halfW){
+  const p = layDedupePts(pts);
+  if(p.length < 2) return null;
+  const m = p.length - 1;
+  const {u, len} = layLineDirs(p);
+  const nrm = u.map(d => ({x:-d.y, y:d.x}));
+
+  // The join disc at a bend reaches halfW in every direction. If the segment
+  // at a free end is shorter than that, the disc pokes back past the end's
+  // flat cap — real exclusion ground that a single traced outline (which
+  // keeps the flat cap) can't show. Refuse, so the preview falls back to
+  // drawing the actual pieces instead of under-reporting the zone.
+  if(m >= 2 && (len[0] < halfW - 1e-9 || len[m-1] < halfW - 1e-9)) return null;
+
+  // One side of the line (sign +1 = left, -1 = right), start to end.
+  function side(sign){
+    const s = new Array(m).fill(0), e = len.slice(), arcs = new Array(m+1).fill(null);
+    for(let k=1;k<m;k++){
+      const u1=u[k-1], u2=u[k];
+      const cr = u1.x*u2.y - u1.y*u2.x, dot = u1.x*u2.x + u1.y*u2.y;
+      if(Math.abs(cr) < 1e-9){
+        if(dot > 0) continue; // straight: offset ends already coincide
+        return null;          // hairpin: the two sides overlap themselves
+      }
+      if(sign*cr > 0){
+        // Inner corner: the two offset lines cross — trim both back to that point.
+        const A1x=p[k-1].x+sign*halfW*nrm[k-1].x, A1y=p[k-1].y+sign*halfW*nrm[k-1].y;
+        const A2x=p[k].x  +sign*halfW*nrm[k].x,   A2y=p[k].y  +sign*halfW*nrm[k].y;
+        const det = -cr;                        // solve A1 + t1*u1 = A2 + t2*u2
+        const rx=A2x-A1x, ry=A2y-A1y;
+        e[k-1] = (rx*(-u2.y) - ry*(-u2.x)) / det;
+        s[k]   = (u1.x*ry - u1.y*rx) / det;
+      } else {
+        // Outer corner: sweep an arc around the vertex, from this segment's
+        // offset normal to the next one's.
+        const a0 = Math.atan2(sign*nrm[k-1].y, sign*nrm[k-1].x);
+        const turn = Math.atan2(cr, dot);
+        const n = Math.max(1, Math.ceil(Math.abs(turn)/LAY_BUFFER_ARC_STEP));
+        const arc = [];
+        for(let j=1;j<n;j++){
+          const a = a0 + turn*j/n;
+          arc.push({x:p[k].x+halfW*Math.cos(a), y:p[k].y+halfW*Math.sin(a)});
+        }
+        arcs[k] = arc;
+      }
+    }
+    for(let i=0;i<m;i++) if(s[i] > e[i] + 1e-9) return null; // trims crossed: segment too short for this offset
+    const chain = [];
+    for(let i=0;i<m;i++){
+      const Ax=p[i].x+sign*halfW*nrm[i].x, Ay=p[i].y+sign*halfW*nrm[i].y;
+      chain.push({x:Ax+u[i].x*s[i], y:Ay+u[i].y*s[i]});
+      chain.push({x:Ax+u[i].x*e[i], y:Ay+u[i].y*e[i]});
+      if(arcs[i+1]) for(const q of arcs[i+1]) chain.push(q);
+    }
+    return chain;
+  }
+
+  const left = side(1), right = side(-1);
+  if(!left || !right) return null;
+  let outline = layDedupePts(left.concat(right.reverse()), 1e-9);
+  if(outline.length > 1){ // closing edge duplicate
+    const a=outline[0], b=outline[outline.length-1];
+    if(Math.hypot(a.x-b.x, a.y-b.y) <= 1e-9) outline.pop();
+  }
+  if(outline.length < 3 || !layPolyIsSimple(outline)) return null;
+  return layOrientCW(outline);
+}
+
 function layGenerateLayout(customColSp){
   if(!layBoundaryLatLngs || layBoundaryLatLngs.length < 3){
     document.getElementById('lay-status').textContent = 'Draw a boundary polygon first.';
@@ -2987,37 +3561,34 @@ function layGenerateLayout(customColSp){
   //   'polygon' — dilated outward by setbackFt (reuses the boundary inset
   //               algorithm with a negated distance = expansion instead
   //               of erosion).
-  //   'line'    — buffered into a corridor: each segment becomes its own
-  //               thin rectangle, half-width = setbackFt (min 1ft so a
-  //               zero-setback line still has a physical presence).
+  //   'line'    — buffered into a corridor, half-width = setbackFt (min 1ft
+  //               so a zero-setback line still has a physical presence): a
+  //               rectangle per segment plus a round join at every bend, so
+  //               the zone is one connected shape with no gaps on the outside
+  //               of corners (see layLineBufferPieces).
   const obsRotPolys = [];
+  const obsPreview = []; // what to DRAW for each obstruction: {rings:[[pts]], simple}
   for(const o of layObstructions){
     const setbackM = layToM(o.setbackFt || 0);
     const xyPts = o.latlngs.map(ll => layLL2XY(ll, origin, lat0));
 
     if(o.type === 'line'){
       const halfW = setbackM > 0 ? setbackM : layToM(1); // nominal 1ft each side if no setback set
-      for(let i=0;i<xyPts.length-1;i++){
-        const a=xyPts[i], b=xyPts[i+1];
-        const dx=b.x-a.x, dy=b.y-a.y;
-        const len=Math.sqrt(dx*dx+dy*dy);
-        if(len<1e-6) continue;
-        const nx=-dy/len, ny=dx/len; // perpendicular unit normal
-        const rectXY=[
-          {x:a.x+nx*halfW, y:a.y+ny*halfW},
-          {x:b.x+nx*halfW, y:b.y+ny*halfW},
-          {x:b.x-nx*halfW, y:b.y-ny*halfW},
-          {x:a.x-nx*halfW, y:a.y-ny*halfW},
-        ];
-        obsRotPolys.push(rectXY.map(p=>layRotPt(p.x,p.y,rr)));
-      }
+      const rot = p => layRotPt(p.x,p.y,rr);
+      const pieces = layLineBufferPieces(xyPts, halfW).map(pc => pc.map(rot));
+      pieces.forEach(pc => obsRotPolys.push(pc));
+      const outline = layLineBufferOutline(xyPts, halfW);
+      obsPreview.push(outline ? { rings:[outline.map(rot)], simple:true }
+                              : { rings:pieces, simple:false });
     } else {
       let finalXY = xyPts;
       if(setbackM > 0){
         const dilated = layInsetPolygon(xyPts, -setbackM); // negative = expand outward
         if(dilated) finalXY = dilated;
       }
-      obsRotPolys.push(finalXY.map(p=>layRotPt(p.x,p.y,rr)));
+      const rotated = finalXY.map(p=>layRotPt(p.x,p.y,rr));
+      obsRotPolys.push(rotated);
+      obsPreview.push({ rings:[rotated], simple:true });
     }
   }
   // Cheap bbox per obstruction shape — used only as a fast pre-check to skip
@@ -3028,20 +3599,29 @@ function layGenerateLayout(customColSp){
   });
 
   // ── Visual preview of the ACTUAL exclusion zone used above ──
-  // Draws every obsRotPoly (post line-buffer / post-dilation) back onto the
-  // map so the true extent of each obstruction's setback is visible, not
-  // just the originally-drawn line/polygon.
+  // Draws each obstruction's real exclusion zone (post line-buffer /
+  // post-dilation) back onto the map so the true extent of its setback is
+  // visible, not just the originally-drawn line/polygon.
   if(layObstructionPreviewGroup){
     layObstructionPreviewGroup.clearLayers();
-    obsRotPolys.forEach(pts => {
-      const latlngs = pts.map(p => {
+    obsPreview.forEach(shape => {
+      const rings = shape.rings.map(pts => pts.map(p => {
         const unrot = layRotPt(p.x, p.y, -rr);
         return layXY2LL(unrot, origin, lat0);
-      });
-      L.polygon(latlngs, {
-        color:'#f59e0b', weight:1.5, dashArray:'3 3',
-        fillColor:'#f59e0b', fillOpacity:0.12, interactive:false
-      }).addTo(layObstructionPreviewGroup);
+      }));
+      if(shape.simple){
+        L.polygon(rings[0], {
+          color:'#f59e0b', weight:1.5, dashArray:'3 3',
+          fillColor:'#f59e0b', fillOpacity:0.12, interactive:false
+        }).addTo(layObstructionPreviewGroup);
+      } else {
+        // Outline wasn't a clean single shape — draw the overlapping pieces as
+        // ONE path with a nonzero fill rule so the overlaps fill once (no
+        // darker patches) and skip the stroke (it would trace every internal edge).
+        L.polygon(rings, {
+          stroke:false, fillColor:'#f59e0b', fillOpacity:0.18, fillRule:'nonzero', interactive:false
+        }).addTo(layObstructionPreviewGroup);
+      }
     });
   }
 
@@ -3315,6 +3895,7 @@ function layGenerateLayout(customColSp){
 
   // Keep the 3D view in sync if it's currently showing
   if(typeof lay3D !== 'undefined' && lay3D && lay3D.active) lay3DBuildScene();
+  layGeometryChanged();   // ...the 2D ground shadows (if on) and the shading estimate (now out of date)
 
   // Keep the BESS step's PV DC capacity display current — it's sourced
   // from this layout data and BESS sits before Site Layout in the wizard,
@@ -3358,6 +3939,7 @@ function layUpdateStats(mpt, colSpM){
     gcr = tableNSprojFt / pitchFt;
   }
 
+  layLastGCR = gcr;   // the shading estimate needs the layout's real GCR (tracker backtracking)
   document.getElementById('lay-s-tables').textContent = layTableRects.length.toLocaleString();
   document.getElementById('lay-s-mods').textContent = totalMods.toLocaleString();
   document.getElementById('lay-s-dc').textContent = dcKW.toFixed(1);
@@ -3420,6 +4002,7 @@ function layClearTables(){
 }
 
 function layClearAll(){
+  layDeselectObstruction();
   layClearTables();
   layDrawnItems.clearLayers();       // boundary
   layObstructionGroup.clearLayers(); // obstructions
@@ -3439,6 +4022,41 @@ function layClearAll(){
 // touch the existing 2D layout engine, KMZ/PDF export, or sweep code at all —
 // this is purely an additional visualization layer built on their output.
 const LAY3D_MOUNT_HEIGHT_M = 1.8288; // 6 ft — racking/torque-tube height
+
+// The 4 corners of a table at its real heights, from its 4 ground corners (xy, order [front-left, front-right,
+// back-right, back-left]). Shared by the 3D scene and the 2D ground shadows so the two can never disagree.
+//   FT  tilts about an E/W hinge: the back edge (2,3) rises relative to the front edge (0,1).
+//   SAT rotates about its long N/S axis (torque tube down the row's centre): the two sides move opposite each
+//       other around the mount height, driven by the tracker's live sun-following angle.
+// Returns { pts:[{x,y,h}×4], postH } — x,y in the caller's own ground coordinates, h in metres.
+function layTableCornerHeights(type, xy, tiltRad, trackerRad, mountM){
+  if(type === 'FT'){
+    // xy is the table's GROUND footprint, so its depth is the HORIZONTAL projection of the slope (slope length x
+    // cos tilt). The back edge therefore rises depth x TAN(tilt) (= slope length x sin tilt) for the plane to sit
+    // at the configured tilt. (This used sin(tilt) before, which drew every fixed-tilt table flatter than its
+    // configured tilt — ~9% too low at 25 degrees — and under-stated its shadows.)
+    const depth = Math.hypot(xy[3].x-xy[0].x, xy[3].y-xy[0].y);
+    const riseM = depth * Math.tan(tiltRad);
+    return {
+      pts:[ {x:xy[0].x,y:xy[0].y,h:mountM}, {x:xy[1].x,y:xy[1].y,h:mountM},
+            {x:xy[2].x,y:xy[2].y,h:mountM+riseM}, {x:xy[3].x,y:xy[3].y,h:mountM+riseM} ],
+      postH: mountM + riseM/2,
+    };
+  }
+  // The footprint is the FLAT table (width W). Rotating a rigid panel of width W about its axis lifts one edge and
+  // lowers the other by (W/2) sin(angle) AND pulls both edges in toward the axis by (W/2)(1 - cos(angle)), so the
+  // panel stays exactly W wide and its plane sits at the rotation angle. (Moving the edges only vertically — as
+  // this did before — stretched a tracker to W·sqrt(1+sin²θ): 32% too wide and 19° too flat at 60°.)
+  const wx = xy[1].x-xy[0].x, wy = xy[1].y-xy[0].y, width = Math.hypot(wx, wy);
+  const halfRise = (width/2) * Math.sin(trackerRad);
+  const inset = (width/2) * (1 - Math.cos(trackerRad));
+  const ex = width > 0 ? wx/width*inset : 0, ey = width > 0 ? wy/width*inset : 0;     // inset along the width direction (corner 0 -> 1)
+  return {
+    pts:[ {x:xy[0].x+ex,y:xy[0].y+ey,h:mountM-halfRise}, {x:xy[1].x-ex,y:xy[1].y-ey,h:mountM+halfRise},
+          {x:xy[2].x-ex,y:xy[2].y-ey,h:mountM+halfRise}, {x:xy[3].x+ex,y:xy[3].y+ey,h:mountM-halfRise} ],
+    postH: mountM,
+  };
+}
 let lay3D = null; // { scene, camera, renderer, controls, sun, active, animId, objectGroup }
 
 function lay3DForceOff(){
@@ -3453,6 +4071,7 @@ async function lay3DToggle(){
   if(!container || !mapDiv) return;
 
   const turningOn = !(lay3D && lay3D.active);
+  if(turningOn) refImgDeselect();
 
   if(turningOn){
     if((!layTableRects || layTableRects.length === 0) && !layBessPlacement){
@@ -3472,18 +4091,19 @@ async function lay3DToggle(){
     // Start the render loop immediately so the scene isn't frozen while
     // aerial tiles fetch — lay3DBuildScene swaps geometry in once ready.
     lay3D.active = true;
+    layShadowsSync();    // the 2D shadows step aside (3D draws its own)
     lay3DAnimate();
     await lay3DBuildScene();
     if(btn){ btn.textContent = '🗺 2D Map'; btn.disabled = false; }
   } else {
     container.style.display = 'none';
     mapDiv.style.display = 'block';
-    if(sunControls) sunControls.style.display = 'none';
     if(btn) btn.textContent = '🧊 3D View';
     if(lay3D){
       lay3D.active = false;
       if(lay3D.animId){ cancelAnimationFrame(lay3D.animId); lay3D.animId = null; }
     }
+    layShadowsSync();    // hides the date/time bar unless the 2D shadows are on, and redraws them if they are
   }
 }
 
@@ -3629,6 +4249,28 @@ function lay3DLL2XY(ll, origin, lat0){
 // rotation/sun-angle. Each call checks it's still the latest before
 // touching the scene; a superseded call discards its result instead.
 let _lay3DBuildGeneration = 0;
+
+// A footprint (scene-local points: x, y -> scene x, z) extruded straight up to heightM. Top is triangulated
+// (so concave outlines work), sides are one quad per edge. Same (x, height, y) layout as the BESS equipment
+// meshes. Pair it with a DoubleSide material, so the winding doesn't matter in this mirror-corrected scene.
+// Returns null for a degenerate footprint or a non-positive height.
+function lay3DPrismGeometry(xy, heightM){
+  let pts = xy.slice();
+  if(pts.length > 1){ const a = pts[0], b = pts[pts.length-1]; if(Math.hypot(a.x-b.x, a.y-b.y) < 1e-9) pts.pop(); } // closing duplicate
+  if(pts.length < 3 || !(heightM > 0)) return null;
+  const faces = THREE.ShapeUtils.triangulateShape(pts.map(p => new THREE.Vector2(p.x, p.y)), []);
+  if(!faces.length) return null;
+  const v = [];
+  faces.forEach(f => f.forEach(i => v.push(pts[i].x, heightM, pts[i].y)));             // top
+  for(let i = 0; i < pts.length; i++){                                                  // sides
+    const a = pts[i], b = pts[(i+1) % pts.length];
+    v.push(a.x,0,a.y, b.x,0,b.y, b.x,heightM,b.y,  a.x,0,a.y, b.x,heightM,b.y, a.x,heightM,a.y);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3));
+  geo.computeVertexNormals();
+  return geo;
+}
 
 async function lay3DBuildScene(){
   if(!lay3D) return;
@@ -3794,28 +4436,10 @@ async function lay3DBuildScene(){
   //   height, driven by the tracker's live sun-following angle.
   layTableRects.forEach(t => {
     const xy = t.ll.map(ll => lay3DLL2XY(ll, originLL, lat0));
-    let v0,v1,v2,v3, postH;
-
-    if(layTableType==='FT'){
-      const depth = Math.hypot(xy[3].x-xy[0].x, xy[3].y-xy[0].y);
-      const riseM = depth * Math.sin(tiltRad);
-      // Raise the back edge (2,3) relative to the front edge (0,1). Verified
-      // via cross-product: with the back (north, at default azimuth) edge
-      // raised, the panel's outward normal points south-and-up — correct.
-      v0 = new THREE.Vector3(xy[0].x, LAY3D_MOUNT_HEIGHT_M, xy[0].y);
-      v1 = new THREE.Vector3(xy[1].x, LAY3D_MOUNT_HEIGHT_M, xy[1].y);
-      v2 = new THREE.Vector3(xy[2].x, LAY3D_MOUNT_HEIGHT_M+riseM, xy[2].y);
-      v3 = new THREE.Vector3(xy[3].x, LAY3D_MOUNT_HEIGHT_M+riseM, xy[3].y);
-      postH = LAY3D_MOUNT_HEIGHT_M + riseM/2;
-    } else {
-      const width = Math.hypot(xy[1].x-xy[0].x, xy[1].y-xy[0].y);
-      const halfRise = (width/2) * Math.sin(trackerAngleRad);
-      v0 = new THREE.Vector3(xy[0].x, LAY3D_MOUNT_HEIGHT_M-halfRise, xy[0].y);
-      v1 = new THREE.Vector3(xy[1].x, LAY3D_MOUNT_HEIGHT_M+halfRise, xy[1].y);
-      v2 = new THREE.Vector3(xy[2].x, LAY3D_MOUNT_HEIGHT_M+halfRise, xy[2].y);
-      v3 = new THREE.Vector3(xy[3].x, LAY3D_MOUNT_HEIGHT_M-halfRise, xy[3].y);
-      postH = LAY3D_MOUNT_HEIGHT_M;
-    }
+    // Corner heights come from the shared helper (also used for the 2D ground shadows).
+    const tc = layTableCornerHeights(layTableType, xy, tiltRad, trackerAngleRad, LAY3D_MOUNT_HEIGHT_M);
+    const [v0,v1,v2,v3] = tc.pts.map(q => new THREE.Vector3(q.x, q.h, q.y));
+    const postH = tc.postH;
 
     const geo = new THREE.BufferGeometry();
     // Winding reversed (v0,v2,v1 / v0,v3,v2 instead of v0,v1,v2 / v0,v2,v3)
@@ -3901,84 +4525,27 @@ async function lay3DBuildScene(){
     }
   }
 
-  // Trees — obstructions flagged as trees (area-type only) render as a
-  // scatter of low-poly conifers across their footprint. Candidate points
-  // are a jittered grid (not a rigid one, for a natural look), filtered by
-  // a standard point-in-polygon test, capped in both spacing and total
-  // count so a large obstruction can't tank performance.
-  //
-  // The scatter (position AND per-tree size) is cached on the obstruction
-  // object itself, keyed by a signature of its current shape — without
-  // this, every rebuild (including ones triggered by just moving the
-  // date/time slider, which needs to reposition the sun) would call
-  // Math.random() fresh and generate a completely different scatter,
-  // making the trees appear to jump around on every adjustment. Only
-  // regenerates when the obstruction's actual shape has changed.
-  const treeObs = layObstructions.filter(o => o.isTrees && o.type !== 'line' && o.latlngs && o.latlngs.length >= 3);
-  if(treeObs.length){
-    const treeCanopyMat = new THREE.MeshStandardMaterial({color:0x1e5631, roughness:0.9});
-    const treeTrunkMat  = new THREE.MeshStandardMaterial({color:0x4a3728, roughness:0.9});
-    const MAX_TREES_PER_OBSTRUCTION = 150;
-    const TREE_SPACING_M = 4.5; // rough natural conifer spacing
-
-    treeObs.forEach(obs => {
-      const shapeKey = JSON.stringify(obs.latlngs);
-      let scatter;
-      if(obs._treeCache && obs._treeCache.shapeKey === shapeKey){
-        scatter = obs._treeCache.trees;
-      } else {
-        const xy = obs.latlngs.map(ll => lay3DLL2XY(ll, originLL, lat0));
-        const xs = xy.map(p=>p.x), ys = xy.map(p=>p.y);
-        const minX = Math.min(...xs), maxX = Math.max(...xs);
-        const minY = Math.min(...ys), maxY = Math.max(...ys);
-
-        function pointInPoly(px, py){
-          let inside = false;
-          for(let i=0, j=xy.length-1; i<xy.length; j=i++){
-            const xi=xy[i].x, yi=xy[i].y, xj=xy[j].x, yj=xy[j].y;
-            const intersect = ((yi>py)!==(yj>py)) && (px < (xj-xi)*(py-yi)/(yj-yi)+xi);
-            if(intersect) inside = !inside;
-          }
-          return inside;
-        }
-
-        const candidates = [];
-        for(let gx=minX; gx<=maxX; gx+=TREE_SPACING_M){
-          for(let gy=minY; gy<=maxY; gy+=TREE_SPACING_M){
-            const jx = gx + (Math.random()-0.5)*TREE_SPACING_M*0.7;
-            const jy = gy + (Math.random()-0.5)*TREE_SPACING_M*0.7;
-            if(pointInPoly(jx, jy)) candidates.push({x:jx, y:jy});
-          }
-        }
-        const picked = candidates.length > MAX_TREES_PER_OBSTRUCTION
-          ? candidates.sort(()=>Math.random()-0.5).slice(0, MAX_TREES_PER_OBSTRUCTION)
-          : candidates;
-
-        // Roll each tree's size ONCE here, alongside its position, so size
-        // is cached too — otherwise trees would stay put but still change
-        // height/girth on every rebuild.
-        scatter = picked.map(pt => ({
-          x: pt.x, y: pt.y,
-          trunkH:  2 + Math.random()*1.5,
-          canopyH: 7 + Math.random()*5,
-          canopyR: 1.6 + Math.random()*1.0,
-        }));
-        obs._treeCache = { shapeKey, trees: scatter };
-      }
-
-      scatter.forEach(t => {
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.2,t.trunkH,6), treeTrunkMat);
-        trunk.position.set(t.x, t.trunkH/2, t.y);
-        trunk.castShadow = true;
-        trunk.receiveShadow = true;
-        group.add(trunk);
-
-        const canopy = new THREE.Mesh(new THREE.ConeGeometry(t.canopyR, t.canopyH, 7), treeCanopyMat);
-        canopy.position.set(t.x, t.trunkH + t.canopyH/2, t.y);
-        canopy.castShadow = true;
-        canopy.receiveShadow = true;
-        group.add(canopy);
-      });
+  // Obstructions given a 3D shading role (tree / building, area-type only) — each is just its drawn polygon
+  // raised to its height, so what you read off it is the SHADOW it throws across the tables and ground as the
+  // sun moves. The shape is the obstruction as drawn (not its setback zone). Obstructions set to "None", lines,
+  // and the auto-generated BESS setback aren't drawn here.
+  const raisedObs = layObstructions.filter(o => layObsKind(o) !== 'none' && o.latlngs && o.latlngs.length >= 3 && o.heightFt > 0);
+  if(raisedObs.length){
+    const raisedStyle = {
+      tree:     { fill:0x1e5631, edge:0x0f2e1a },
+      building: { fill:0xb9b2a5, edge:0x6b6558 },
+    };
+    raisedObs.forEach(obs => {
+      const st = raisedStyle[layObsKind(obs)];
+      const xy = obs.latlngs.map(ll => lay3DLL2XY(ll, originLL, lat0));
+      const geo = lay3DPrismGeometry(xy, obs.heightFt / LAY_FT);
+      if(!geo) return;
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:st.fill, roughness:0.9, side:THREE.DoubleSide}));
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      // A thin outline so the raised shape reads clearly against the aerial imagery.
+      group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color:st.edge})));
     });
   }
 
@@ -4026,7 +4593,6 @@ function lay3DGetSunPosition(){
   // SunCalc azimuth: 0=south, clockwise toward west. Convert to standard
   // compass azimuth (0=north, clockwise) to match the rest of the app.
   const azimuthCompassDeg = (pos.azimuth*180/Math.PI + 180) % 360;
-  console.log(`[3D sun] ${dateStr} ${h}:${String(m).padStart(2,'0')} — SunCalc raw az=${(pos.azimuth*180/Math.PI).toFixed(1)}° alt=${(pos.altitude*180/Math.PI).toFixed(1)}° → compass az=${azimuthCompassDeg.toFixed(1)}° (expect ~90° in AM, ~270° in PM)`);
   return { altitudeRad: pos.altitude, azimuthCompassDeg, aboveHorizon: pos.altitude > 0, hour, dateStr };
 }
 
@@ -4072,7 +4638,11 @@ function lay3DPositionSun(sunPos, siteCX, siteCY, siteSpan){
   cam.updateProjectionMatrix();
   sun.shadow.mapSize.set(1024,1024);
 
-  // Update the overlay labels
+  laySunLabelsUpdate(sunPos);
+}
+
+// The time + sun-elevation readout next to the slider (used by both the 3D view and the 2D shadows).
+function laySunLabelsUpdate(sunPos){
   const timeLabel = document.getElementById('lay3d-time-label');
   const sunLabel = document.getElementById('lay3d-sun-label');
   if(timeLabel){
@@ -4090,8 +4660,641 @@ function lay3DPositionSun(sunPos, siteCX, siteCY, siteSpan){
   }
 }
 
+// The date / time controls drive whichever view is showing: the 3D scene, or the 2D ground shadows.
 function lay3DUpdateSunAndShadows(){
   if(lay3D && lay3D.active) lay3DBuildScene();
+  else layShadowsRefresh();
+}
+
+// ── 2D ground shadows ─────────────────────────────────────────────────────
+// The same date/time controls as the 3D view, available on the flat Site Layout map: ☀ Shadows draws where
+// the tables, BESS equipment and any raised tree/building obstructions throw their shadow ON THE GROUND for
+// the selected sun position. It's a ground-shadow plan view — how far each row's shadow reaches and what the
+// trees/buildings cover. Shading ON the panels (one row's shadow falling across the next) is what the 3D view
+// is for, since panels sit above the ground.
+//
+// Geometry: a point at height h casts its shadow h / tan(altitude) away from the sun along the ground. A table
+// is a flat quad, so its shadow is its 4 corners (at their real heights, shared with 3D) projected that way.
+// A box or raised polygon is swept along that vector: footprint + shifted footprint + one parallelogram per
+// edge, which together are exactly the swept area, even for concave outlines.
+const LAY_SHADOW_MIN_ALT_DEG = 1;   // below this the shadows are hundreds of metres long — draw nothing
+
+function laySunGroundShift(altRad, azCompassDeg){      // ground shift per metre of height, in east/north metres
+  const k = 1 / Math.tan(altRad), a = azCompassDeg * Math.PI / 180;
+  return { x: -Math.sin(a) * k, y: -Math.cos(a) * k };  // (sin az, cos az) points TOWARD the sun; shadows fall away
+}
+function layRingArea2(r){                               // twice the signed area (positive = counter-clockwise)
+  let s = 0;
+  for(let i = 0, j = r.length - 1; i < r.length; j = i++) s += r[j].x * r[i].y - r[i].x * r[j].y;
+  return s;
+}
+// Every ring the same way round, so ONE nonzero-rule fill draws the union (opposite windings would cancel).
+function layOrientRing(r){ return layRingArea2(r) < 0 ? r.slice().reverse() : r; }
+
+// Shadow of a vertical prism (footprint `poly`, shadow shift d = (dx,dy) over its full height).
+function layPrismShadowRings(poly, dx, dy){
+  const rings = [poly, poly.map(p => ({x:p.x+dx, y:p.y+dy}))];
+  for(let i = 0; i < poly.length; i++){
+    const a = poly[i], b = poly[(i+1) % poly.length];
+    rings.push([a, b, {x:b.x+dx, y:b.y+dy}, {x:a.x+dx, y:a.y+dy}]);
+  }
+  return rings;
+}
+
+// The part of a corner polygon at or above the ground (h >= 0). A table tilted steeply on a low mount can have an
+// edge below ground; only the above-ground part can throw a shadow (projecting a negative height would shift
+// the shadow TOWARD the sun and invent shade that isn't there). A table's plane height is linear, so this is
+// a single straight cut; the common case (everything above ground) returns the input untouched.
+function layClipAboveGround(pts){
+  if(pts.every(q => q.h >= 0)) return pts;
+  const out = [];
+  for(let i = 0; i < pts.length; i++){
+    const a = pts[i], b = pts[(i+1) % pts.length];
+    if(a.h >= 0) out.push(a);
+    if((a.h >= 0) !== (b.h >= 0)){
+      const f = a.h / (a.h - b.h);
+      out.push({ x: a.x + (b.x-a.x)*f, y: a.y + (b.y-a.y)*f, h: 0 });
+    }
+  }
+  return out;
+}
+
+// inp = { sun:{altRad, azCompassDeg}, tables:[[{x,y}×4]], tableType, tiltRad, trackerRad, mountM,
+//         boxes:[{poly:[{x,y}], heightM}] }   (all x,y = east/north metres)
+function layComputeShadowRings(inp){
+  const alt = inp.sun.altRad;
+  if(!(alt * 180 / Math.PI >= LAY_SHADOW_MIN_ALT_DEG)) return [];
+  const s = laySunGroundShift(alt, inp.sun.azCompassDeg);
+  const rings = [];
+  (inp.tables || []).forEach(xy => {
+    const tc = layTableCornerHeights(inp.tableType, xy, inp.tiltRad, inp.trackerRad, inp.mountM);
+    const above = layClipAboveGround(tc.pts);
+    if(above.length >= 3) rings.push(above.map(q => ({x: q.x + q.h*s.x, y: q.y + q.h*s.y})));
+  });
+  (inp.boxes || []).forEach(b => {
+    if(!b.poly || b.poly.length < 3 || !(b.heightM > 0)) return;
+    layPrismShadowRings(b.poly, b.heightM*s.x, b.heightM*s.y).forEach(r => rings.push(r));
+  });
+  return rings.filter(r => Math.abs(layRingArea2(r)) > 1e-9).map(layOrientRing);   // drop zero-area rings (sun overhead)
+}
+
+// One BESS unit's footprint corners as lat/lng — the same transform the 2D map and the 3D scene use:
+// the unit's own rotation, then its position in the block, then the whole block's rotation.
+function layBessItemCornersLL(item, placement){
+  const anchorLL = { lat: placement.anchorLat, lng: placement.anchorLng };
+  const hw = item.widthM/2, hd = item.depthM/2, itemRot = item.rotationDeg || 0;
+  return [[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([x,y]) => {
+    const spun = layBessRotatePoint(x, y, itemRot);
+    const rot = layBessRotatePoint(spun.x + item.localX, spun.y + item.localY, placement.rotationDeg);
+    return layXY2LL(rot, anchorLL, anchorLL.lat);
+  });
+}
+
+function layShadowCanCast(){
+  return !!((layTableRects && layTableRects.length) || layBessPlacement ||
+            layObstructions.some(o => layObsKind(o) !== 'none' && o.heightFt > 0));
+}
+function layShadowActive(){
+  return !!(layShadowsOn && _layMapMode === 'layout' && layMap && !(typeof lay3D !== 'undefined' && lay3D && lay3D.active));
+}
+
+// Everything that can cast a shadow, in east/north metres about a local origin — independent of where the sun is.
+// Shared by the 2D ground shadows (layShadowScene) and the shading-loss estimate (layShadeEstimate).
+function layShadeGeometry(){
+  let origin = null;
+  if(layBoundaryLatLngs && layBoundaryLatLngs.length >= 3){
+    origin = { lat: layBoundaryLatLngs.reduce((a,b)=>a+b.lat,0)/layBoundaryLatLngs.length,
+               lng: layBoundaryLatLngs.reduce((a,b)=>a+b.lng,0)/layBoundaryLatLngs.length };
+  } else if(layTableRects && layTableRects.length){ origin = { lat:layTableRects[0].ll[0].lat, lng:layTableRects[0].ll[0].lng }; }
+  else if(layBessPlacement){ origin = { lat:layBessPlacement.anchorLat, lng:layBessPlacement.anchorLng }; }
+  else {
+    const o = layObstructions.find(q => layObsKind(q) !== 'none' && q.latlngs && q.latlngs.length);
+    if(o) origin = { lat:o.latlngs[0].lat, lng:o.latlngs[0].lng };
+  }
+  if(!origin) return null;
+  const lat0 = origin.lat, toXY = ll => layLL2XY(ll, origin, lat0);
+  const boxes = [];
+  if(layBessPlacement){
+    const items = layBessComputeAutoLayout().items;
+    if(items.length){
+      const sizing = bessCalcSizing();
+      items.forEach(it => boxes.push({ poly: layBessItemCornersLL(it, layBessPlacement).map(toXY),
+                                        heightM: it.type === 'battery' ? sizing.batt.heightM : sizing.pcs.heightM }));
+    }
+  }
+  layObstructions.forEach(o => {
+    if(layObsKind(o) !== 'none' && o.latlngs && o.latlngs.length >= 3 && o.heightFt > 0)
+      boxes.push({ poly: o.latlngs.map(toXY), heightM: o.heightFt / LAY_FT });
+  });
+  return {
+    origin, boxes,
+    tables: (layTableRects || []).map(t => t.ll.map(toXY)),
+    tableType: layTableType,
+    tiltRad: (layTableType === 'FT' ? layG('lay-tilt') : 0) * Math.PI / 180,
+    axisAz: layG('lay-azimuth'), maxRot: layG('lay-maxrot'),
+    mountM: LAY3D_MOUNT_HEIGHT_M,
+    gcr: layLastGCR,
+  };
+}
+
+// The geometry plus the sun-dependent part (tracker angle), in the shape layComputeShadowRings wants.
+function layShadowScene(sunPos){
+  const g = layShadeGeometry();
+  if(!g) return null;
+  const trackerRad = g.tableType === 'SAT'
+    ? lay3DComputeTrackerAngleRad(sunPos.altitudeRad, sunPos.azimuthCompassDeg, g.axisAz, g.maxRot)
+    : 0;
+  return { origin: g.origin, input: {
+    sun: { altRad: sunPos.altitudeRad, azCompassDeg: sunPos.azimuthCompassDeg },
+    tables: g.tables, tableType: g.tableType, tiltRad: g.tiltRad, trackerRad, mountM: g.mountM,
+    boxes: g.boxes.map(b => ({ poly:b.poly, heightM:b.heightM })),
+  } };
+}
+
+function layShadowsClear(){
+  if(layShadowLayer && layMap){ layMap.removeLayer(layShadowLayer); }
+  layShadowLayer = null;
+}
+function layShadowsDraw(rings, origin){
+  if(!rings.length){ layShadowsClear(); return; }
+  const latlngs = rings.map(r => r.map(q => layXY2LL(q, origin, origin.lat)));
+  if(!layMap.getPane('layShadowPane')){                  // above the aerial + reference images, below the tables and outlines
+    const pane = layMap.createPane('layShadowPane');
+    pane.style.zIndex = 350; pane.style.pointerEvents = 'none';
+  }
+  if(!layShadowLayer){
+    layShadowRenderer = layShadowRenderer || L.canvas({ pane:'layShadowPane', padding:0.25 });   // canvas: fast for thousands of rings
+    layShadowLayer = L.polygon(latlngs, {
+      renderer: layShadowRenderer, stroke:false, fillColor:'#000', fillOpacity:0.4,
+      fillRule:'nonzero',            // all rings are oriented alike, so overlaps fill once (no darker patches)
+      smoothFactor:0, interactive:false,
+    }).addTo(layMap);
+  } else {
+    layShadowLayer.setLatLngs(latlngs);
+    if(!layMap.hasLayer(layShadowLayer)) layShadowLayer.addTo(layMap);
+  }
+}
+
+// Shows/hides the ☀ button and the date/time bar, and draws or clears the shadows. Safe to call any time.
+function layShadowsSync(){
+  const is3D = !!(typeof lay3D !== 'undefined' && lay3D && lay3D.active);
+  const inLayout = _layMapMode === 'layout' && !is3D;
+  const canCast = layShadowCanCast();
+  const btn = document.getElementById('lay-shadow-toggle-btn');
+  if(btn){
+    btn.style.display = inLayout && canCast ? '' : 'none';
+    btn.classList.toggle('on', layShadowsOn);
+    btn.textContent = layShadowsOn ? '☀ Shadows: on' : '☀ Shadows';
+  }
+  if(!_layShadowTrayObs && typeof ResizeObserver !== 'undefined'){
+    const tray = document.getElementById('results-tray');
+    if(tray){ _layShadowTrayObs = new ResizeObserver(() => layShadowsRefresh()); _layShadowTrayObs.observe(tray); }
+  }
+  const bar = document.getElementById('lay3d-sun-controls');
+  if(bar){
+    const show2D = layShadowsOn && inLayout && canCast;
+    bar.style.display = (is3D || show2D) ? 'flex' : 'none';
+    let bottom = 16;                                      // sit above the results tray when it's showing
+    if(show2D){
+      const tray = document.getElementById('results-tray');
+      if(tray && getComputedStyle(tray).display !== 'none' && tray.offsetHeight) bottom = tray.offsetHeight + 12;
+    }
+    bar.style.bottom = bottom + 'px';
+  }
+  if(!layShadowActive() || !canCast){ layShadowsClear(); return; }
+
+  const dateEl = document.getElementById('lay3d-date');
+  if(dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0,10);
+  const sunPos = lay3DGetSunPosition();
+  laySunLabelsUpdate(sunPos);
+  const scene = layShadowScene(sunPos);
+  if(!scene){ layShadowsClear(); return; }
+  layShadowsDraw(layComputeShadowRings(scene.input), scene.origin);
+}
+// Coalesced to one redraw per frame, so dragging the slider (or a burst of edits) doesn't recompute for every event.
+function layShadowsRefresh(){
+  if(_layShadowRaf) return;
+  _layShadowRaf = requestAnimationFrame(() => { _layShadowRaf = null; layShadowsSync(); });
+}
+function layToggleShadows(){
+  layShadowsOn = !layShadowsOn;
+  layShadowsSync();
+}
+
+// ── Shading loss estimate ───────────────────────────────────────────────────
+// One percentage to add to PV System losses, from the layout: how much of the beam irradiance the tables lose
+// to row-to-row shading and to the trees / buildings / BESS equipment on the site, energy-weighted over the
+// year using PVWatts' own hourly beam + plane-of-array for THIS location.
+//
+// Method: for each sun position (two representative days a month x every daylight hour), cast rays from a grid
+// of points on each table toward the sun and see whether another table or a raised object is in the way. The
+// fraction of points blocked is that table's beam loss; averaged over the array, and weighted by each hour's
+// beam POA (DNI x cos AOI) against its total POA.
+//
+// What this is NOT (so treat it as a floor next to PVsyst): it's LINEAR — a shaded fraction of beam is lost in
+// proportion, with no bypass-diode / string "electrical" effect; it ignores diffuse shading (rows and trees
+// block some sky too) and far-horizon shading. Trackers are assumed to BACKTRACK (as PVWatts' backtracking
+// array type does), so their row-to-row shading is ~0 except where the rotation limit stops the backtracking.
+//
+// Cost control: tables near a raised object are evaluated exactly (capped); the rest are a fixed, deterministic
+// random sample — row-to-row shading is the same for every interior table, so a few hundred tell the story.
+const LAY_SHADE_GRID_FINE = 6;         // sample points along the direction row shading varies in: up the slope of a fixed-tilt
+                                       // table, across the narrow width of a tracker...
+const LAY_SHADE_GRID_COARSE = 3;       // ...and this many along the other direction
+const LAY_SHADE_MAX_NEAR = 1500;       // tables near an object evaluated exactly, up to this many
+const LAY_SHADE_MAX_FAR = 500;         // the sample drawn from all the other tables
+const LAY_SHADE_NEAR_ALT_DEG = 5;      // an object is assumed to matter out to its shadow length at this sun height
+const LAY_SHADE_REACH_CAP_M = 150;     // never look further than this along a ray
+const LAY_SHADE_MIN_ALT_DEG = 1;       // below this the sun is treated as 1° (beam there is negligible)
+const LAY_SHADE_REP_DAYS = [8, 23];    // representative day for the 1st half / 2nd half of each month
+const LAY_SHADE_YEAR0 = Date.UTC(2021, 0, 1);   // a non-leap year: hour index i = i hours after Jan 1 00:00 local standard time
+
+// Single-axis tracker rotation WITH backtracking (the standard formulation): the ideal sun-following angle,
+// backed off toward flat just enough that a row's shadow doesn't reach the next row, then limited to the
+// mechanical maximum. gcr = collector width / row pitch. Same sign convention as lay3DComputeTrackerAngleRad.
+function layTrackerAngleBacktrackRad(altRad, azDeg, axisAzDeg, maxRotDeg, gcr){
+  if(altRad <= 0) return 0;
+  const zen = Math.PI/2 - altRad;
+  let th = Math.atan(Math.tan(zen) * Math.sin((azDeg - axisAzDeg) * Math.PI/180));
+  if(gcr > 0){
+    const wc = Math.acos(Math.min(1, Math.cos(th) / gcr));   // always <= |th| since gcr <= 1
+    th = th > 0 ? th - wc : th + wc;
+  }
+  const mx = maxRotDeg * Math.PI/180;
+  return Math.max(-mx, Math.min(mx, th));
+}
+
+// ── time <-> sun ──
+function layShadeSunFromUTC(ms, lat, lon){
+  const p = SunCalc.getPosition(new Date(ms), lat, lon);
+  return { altRad: p.altitude, azCompassDeg: (((p.azimuth*180/Math.PI + 180) % 360) + 360) % 360 };
+}
+// PVWatts hourly arrays: index 0 = Jan 1 00:00-01:00 local STANDARD time. tz = the station's standard-time offset (hours).
+function layShadeHourSun(i, tz, lat, lon){ return layShadeSunFromUTC(LAY_SHADE_YEAR0 + (i + 0.5 - tz) * 3600e3, lat, lon); }
+function layShadeHourKey(i){                       // (half-month, hour of day) bin an hour belongs to
+  const d = new Date(LAY_SHADE_YEAR0 + i * 3600e3), dom = d.getUTCDate();
+  return (d.getUTCMonth()*2 + (dom <= 15 ? 0 : 1)) * 24 + d.getUTCHours();
+}
+function layShadeKeySun(key, tz, lat, lon){        // the sun for that bin: its representative day, mid-hour
+  const hod = key % 24, bin = Math.floor(key / 24);
+  const ms = Date.UTC(2021, Math.floor(bin/2), LAY_SHADE_REP_DAYS[bin % 2]) + (hod + 0.5 - tz) * 3600e3;
+  return layShadeSunFromUTC(ms, lat, lon);
+}
+
+// Unit normal of a table (up-facing) from its 3 corner points {x,y,h}.
+function layShadeNormal(pts){
+  const a = [pts[1].x-pts[0].x, pts[1].y-pts[0].y, pts[1].h-pts[0].h];
+  const b = [pts[3].x-pts[0].x, pts[3].y-pts[0].y, pts[3].h-pts[0].h];
+  let n = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  if(n[2] < 0) n = [-n[0], -n[1], -n[2]];
+  const m = Math.hypot(n[0], n[1], n[2]) || 1;
+  return [n[0]/m, n[1]/m, n[2]/m];
+}
+
+// For every hour of the year: cos(angle of incidence) on the tables, and its (half-month, hour) bin. Also each
+// bin's total beam-POA weight, which decides which bins are worth computing.
+function layShadeBuildHourly(geom, dn, poa, tz, lat, lon){
+  const n = dn.length, cosAoi = new Float32Array(n), key = new Uint16Array(n), binBeam = new Map();
+  const t0 = geom.tables[0];
+  const ftNormal = geom.tableType === 'FT' ? layShadeNormal(layTableCornerHeights('FT', t0, geom.tiltRad, 0, geom.mountM).pts) : null;
+  let totalPoa = 0, beamSum = 0, sunUpDniHours = 0, misaligned = 0;
+  for(let i = 0; i < n; i++){
+    totalPoa += poa[i];
+    const s = layShadeHourSun(i, tz, lat, lon);
+    key[i] = layShadeHourKey(i);
+    if(dn[i] > 50){ sunUpDniHours++; if(s.altRad <= 0) misaligned++; }
+    if(s.altRad <= 0 || dn[i] <= 0){ cosAoi[i] = 0; continue; }
+    const azR = s.azCompassDeg * Math.PI/180, ca = Math.cos(s.altRad);
+    const sx = Math.sin(azR)*ca, sy = Math.cos(azR)*ca, sz = Math.sin(s.altRad);
+    let nrm = ftNormal;
+    if(!nrm){
+      const th = layTrackerAngleBacktrackRad(s.altRad, s.azCompassDeg, geom.axisAz, geom.maxRot, geom.gcr);
+      nrm = layShadeNormal(layTableCornerHeights('SAT', t0, 0, th, geom.mountM).pts);
+    }
+    const cs = nrm[0]*sx + nrm[1]*sy + nrm[2]*sz;
+    cosAoi[i] = cs > 0 ? cs : 0;
+    const beam = dn[i] * cosAoi[i];
+    if(beam > 0){ beamSum += beam; binBeam.set(key[i], (binBeam.get(key[i]) || 0) + beam); }
+  }
+  return { cosAoi, key, binBeam, totalPoa, beamSum, sunUpDniHours, misaligned };
+}
+
+// ── spatial index + geometry tests ──
+function layShadeMulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// Deterministic sample: the same layout always gives the same answer. Weight = how many tables each one stands for.
+function layShadeSampleSet(list, max){
+  if(list.length <= max) return { idx:list.slice(), w:1 };
+  const rnd = layShadeMulberry32(20240229 + list.length), a = list.slice();
+  for(let i = 0; i < max; i++){ const j = i + Math.floor(rnd() * (a.length - i)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return { idx:a.slice(0, max), w:list.length / max };
+}
+function layShadeBuildIndex(tables){
+  const n = tables.length, cx = new Float64Array(n), cy = new Float64Array(n), r = new Float64Array(n);
+  let rMax = 0;
+  tables.forEach((xy, i) => {
+    cx[i] = (xy[0].x+xy[1].x+xy[2].x+xy[3].x)/4; cy[i] = (xy[0].y+xy[1].y+xy[2].y+xy[3].y)/4;
+    for(const q of xy) r[i] = Math.max(r[i], Math.hypot(q.x-cx[i], q.y-cy[i]));
+    rMax = Math.max(rMax, r[i]);
+  });
+  const rs = Array.from(r).sort((a,b) => a-b), cell = Math.max(10, 2 * (rs[Math.floor(n/2)] || 5));
+  const grid = new Map(), key = (gx, gy) => gx * 100003 + gy;
+  for(let i = 0; i < n; i++){
+    const k = key(Math.floor(cx[i]/cell), Math.floor(cy[i]/cell)); let l = grid.get(k); if(!l){ l = []; grid.set(k, l); } l.push(i);
+  }
+  return { cx, cy, r, rMax, cell, grid, key };
+}
+function layShadeQueryBox(ix, x0, y0, x1, y1, out){          // tables whose CENTRE lies in the box
+  const g0x = Math.floor(x0/ix.cell), g1x = Math.floor(x1/ix.cell), g0y = Math.floor(y0/ix.cell), g1y = Math.floor(y1/ix.cell);
+  for(let gx = g0x; gx <= g1x; gx++) for(let gy = g0y; gy <= g1y; gy++){
+    const l = ix.grid.get(ix.key(gx, gy)); if(!l) continue;
+    for(const i of l) if(ix.cx[i] >= x0 && ix.cx[i] <= x1 && ix.cy[i] >= y0 && ix.cy[i] <= y1) out.push(i);
+  }
+  return out;
+}
+// Tables that could block a ray running from table t toward the sun: centre within (their radius + t's) of the segment.
+function layShadeCorridor(ix, ax, ay, bx, by, rt, self){
+  const pad = rt + ix.rMax, cand = layShadeQueryBox(ix, Math.min(ax,bx)-pad, Math.min(ay,by)-pad, Math.max(ax,bx)+pad, Math.max(ay,by)+pad, []);
+  const dx = bx-ax, dy = by-ay, l2 = dx*dx + dy*dy, out = [];
+  for(const i of cand){
+    if(i === self) continue;
+    let tt = l2 > 0 ? ((ix.cx[i]-ax)*dx + (ix.cy[i]-ay)*dy) / l2 : 0; tt = tt < 0 ? 0 : tt > 1 ? 1 : tt;
+    if(Math.hypot(ix.cx[i]-(ax+tt*dx), ix.cy[i]-(ay+tt*dy)) <= rt + ix.r[i]) out.push(i);
+  }
+  return out;
+}
+// Does the horizontal segment (px,py)->(qx,qy) touch the polygon? (a rising ray is inside a vertical prism over exactly this stretch)
+function layShadeSegHitsPoly(px, py, qx, qy, poly){
+  const n = poly.length;
+  const inside = (x, y) => { let ins = false; for(let i = 0, j = n-1; i < n; j = i++){ const a = poly[i], b = poly[j]; if((a.y > y) !== (b.y > y) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y) + a.x) ins = !ins; } return ins; };
+  if(inside(px, py) || inside(qx, qy)) return true;
+  const o = (ax,ay,bx,by,cx,cy) => (bx-ax)*(cy-ay) - (by-ay)*(cx-ax);
+  for(let i = 0; i < n; i++){
+    const a = poly[i], b = poly[(i+1) % n];
+    const d1 = o(px,py,qx,qy,a.x,a.y), d2 = o(px,py,qx,qy,b.x,b.y), d3 = o(a.x,a.y,b.x,b.y,px,py), d4 = o(a.x,a.y,b.x,b.y,qx,qy);
+    if(((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0))) return true;
+  }
+  return false;
+}
+// Moller-Trumbore, double sided, hit in front of the origin.
+function layShadeRayTri(ox,oy,oz, dx,dy,dz, a,b,c){
+  const e1x = b.x-a.x, e1y = b.y-a.y, e1z = b.h-a.h, e2x = c.x-a.x, e2y = c.y-a.y, e2z = c.h-a.h;
+  const px = dy*e2z - dz*e2y, py = dz*e2x - dx*e2z, pz = dx*e2y - dy*e2x;
+  const det = e1x*px + e1y*py + e1z*pz; if(det > -1e-12 && det < 1e-12) return false;
+  const inv = 1/det, sx = ox-a.x, sy = oy-a.y, sz = oz-a.h;
+  const u = (sx*px + sy*py + sz*pz) * inv; if(u < 0 || u > 1) return false;
+  const qx = sy*e1z - sz*e1y, qy = sz*e1x - sx*e1z, qz = sx*e1y - sy*e1x;
+  const v = (dx*qx + dy*qy + dz*qz) * inv; if(v < 0 || u+v > 1) return false;
+  return (e2x*qx + e2y*qy + e2z*qz) * inv > 1e-9;
+}
+
+// Everything the per-sun computation needs, built once per check.
+function layShadeMakeContext(geom){
+  const tables = geom.tables, n = tables.length, index = layShadeBuildIndex(tables);
+  let maxW = 0, maxD = 0;
+  tables.forEach(xy => { maxW = Math.max(maxW, Math.hypot(xy[1].x-xy[0].x, xy[1].y-xy[0].y)); maxD = Math.max(maxD, Math.hypot(xy[3].x-xy[0].x, xy[3].y-xy[0].y)); });
+  const hBound = geom.mountM + (geom.tableType === 'SAT' ? maxW/2 : maxD * Math.sin(geom.tiltRad));
+  const boxes = geom.boxes.map(b => {
+    let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18;
+    for(const q of b.poly){ x0 = Math.min(x0,q.x); y0 = Math.min(y0,q.y); x1 = Math.max(x1,q.x); y1 = Math.max(y1,q.y); }
+    return { poly:b.poly, heightM:b.heightM, x0, y0, x1, y1 };
+  });
+  // Tables within an object's shadow reach are evaluated exactly (up to a cap); everything else is a fixed sample.
+  const near = new Set();
+  const tanNear = Math.tan(LAY_SHADE_NEAR_ALT_DEG * Math.PI/180);
+  boxes.forEach(b => {
+    const R = Math.min(LAY_SHADE_REACH_CAP_M, b.heightM / tanNear);
+    layShadeQueryBox(index, b.x0-R-index.rMax, b.y0-R-index.rMax, b.x1+R+index.rMax, b.y1+R+index.rMax, []).forEach(i => near.add(i));
+  });
+  const nearList = [], farList = [];
+  for(let i = 0; i < n; i++) (near.has(i) ? nearList : farList).push(i);
+  const sets = [layShadeSampleSet(nearList, LAY_SHADE_MAX_NEAR), layShadeSampleSet(farList, LAY_SHADE_MAX_FAR)].filter(s => s.idx.length);
+  return { geom, index, boxes, hBound, sets, nTables:n, nSampled: sets.reduce((a, s) => a + s.idx.length, 0), nNear: nearList.length };
+}
+
+// Fraction of the array's beam blocked for one sun position: {rows: by other tables, total: by tables OR objects}.
+function layShadeFractionsForSun(ctx, altRad, azDeg){
+  const g = ctx.geom, ix = ctx.index;
+  // u runs across a table's width (corner 0 -> 1), v along its depth (0 -> 3). Row shading varies up the slope of a
+  // fixed-tilt table (v), but across the narrow width of a tracker (u) — so that's where the finer grid goes.
+  const NU = g.tableType === 'SAT' ? LAY_SHADE_GRID_FINE : LAY_SHADE_GRID_COARSE;
+  const NV = g.tableType === 'SAT' ? LAY_SHADE_GRID_COARSE : LAY_SHADE_GRID_FINE;
+  const nPts = NU * NV;
+  const alt = Math.max(altRad, LAY_SHADE_MIN_ALT_DEG * Math.PI/180);
+  const cosA = Math.cos(alt), sinA = Math.sin(alt), tanA = Math.tan(alt);
+  const az = azDeg * Math.PI/180, ux = Math.sin(az), uy = Math.cos(az), dx = ux*cosA, dy = uy*cosA, dz = sinA;
+  const trk = g.tableType === 'SAT' ? layTrackerAngleBacktrackRad(alt, azDeg, g.axisAz, g.maxRot, g.gcr) : 0;
+  const quads = new Map();
+  const quadOf = i => { let q = quads.get(i); if(!q){ q = layTableCornerHeights(g.tableType, g.tables[i], g.tiltRad, trk, g.mountM).pts; quads.set(i, q); } return q; };
+  const R = Math.min(LAY_SHADE_REACH_CAP_M, ctx.hBound / tanA);
+  let sumRows = 0, sumTot = 0;
+  for(const set of ctx.sets){
+    for(const t of set.idx){
+      const P = quadOf(t), cx = ix.cx[t], cy = ix.cy[t], rt = ix.r[t];
+      const ex = cx + ux*R, ey = cy + uy*R;
+      const cands = layShadeCorridor(ix, cx, cy, ex, ey, rt, t);
+      // An object reaches as far as ITS height allows (a 15 m tree shades a table 50 m away at a 20° sun), not as far as
+      // a table's: test each one against the corridor its own height defines.
+      const prisms = ctx.boxes.filter(b => {
+        const Rb = Math.min(LAY_SHADE_REACH_CAP_M, b.heightM / tanA), bx = cx + ux*Rb, by = cy + uy*Rb;
+        return b.x1 >= Math.min(cx,bx)-rt && b.x0 <= Math.max(cx,bx)+rt && b.y1 >= Math.min(cy,by)-rt && b.y0 <= Math.max(cy,by)+rt;
+      });
+      let nRows = 0, nTot = 0;
+      for(let v = 0; v < NV; v++){
+        const fv = (v + 0.5) / NV;
+        for(let u = 0; u < NU; u++){
+          const fu = (u + 0.5) / NU;
+          const px = P[0].x + fu*(P[1].x-P[0].x) + fv*(P[3].x-P[0].x);
+          const py = P[0].y + fu*(P[1].y-P[0].y) + fv*(P[3].y-P[0].y);
+          const ph = P[0].h + fu*(P[1].h-P[0].h) + fv*(P[3].h-P[0].h);
+          let hitPrism = false;
+          for(const b of prisms){
+            if(ph >= b.heightM) continue;
+            const L = (b.heightM - ph) / tanA;
+            if(layShadeSegHitsPoly(px, py, px + ux*L, py + uy*L, b.poly)){ hitPrism = true; break; }
+          }
+          let hitTable = false;
+          for(const c of cands){
+            const Q = quadOf(c);
+            if(layShadeRayTri(px,py,ph, dx,dy,dz, Q[0],Q[1],Q[2]) || layShadeRayTri(px,py,ph, dx,dy,dz, Q[0],Q[2],Q[3])){ hitTable = true; break; }
+          }
+          if(hitTable) nRows++;
+          if(hitTable || hitPrism) nTot++;
+        }
+      }
+      sumRows += set.w * nRows / nPts; sumTot += set.w * nTot / nPts;
+    }
+  }
+  return { rows: sumRows / ctx.nTables, total: sumTot / ctx.nTables };
+}
+
+// Energy-weighted annual loss: sum(beam POA x blocked fraction) / sum(total POA), as percentages.
+function layShadeAggregate(hr, fRows, fTotal){
+  let lossRows = 0, lossTot = 0;
+  const n = hr.cosAoi.length;
+  for(let i = 0; i < n; i++){
+    const cs = hr.cosAoi[i]; if(cs <= 0) continue;
+    const k = hr.key[i], fr = fRows.get(k), ft = fTotal.get(k); if(ft === undefined) continue;
+    const beam = hr.dnArr[i] * cs;
+    lossRows += beam * fr; lossTot += beam * ft;
+  }
+  const d = hr.totalPoa || 1, pct = 100 * lossTot / d, rowsPct = 100 * lossRows / d;
+  return { pct, rowsPct, objectsPct: Math.max(0, pct - rowsPct) };
+}
+
+const layShadeYield = () => new Promise(r => setTimeout(r, 0));
+// The whole estimate, given the geometry and PVWatts' hourly beam (dn) and plane-of-array (poa). No UI, no network.
+async function layShadeEstimate(o){
+  const { geom, dn, poa, tz, lat, lon, onProgress } = o;
+  if(!geom || !geom.tables.length) throw new Error('Generate a layout first — there are no tables to check.');
+  const hr = layShadeBuildHourly(geom, dn, poa, tz, lat, lon); hr.dnArr = dn;
+  const ctx = layShadeMakeContext(geom);
+  const keys = Array.from(hr.binBeam.keys()).sort((a, b) => hr.binBeam.get(b) - hr.binBeam.get(a));
+  const fRows = new Map(), fTotal = new Map();
+  let last = Date.now();
+  for(let k = 0; k < keys.length; k++){
+    const sun = layShadeKeySun(keys[k], tz, lat, lon);
+    const f = layShadeFractionsForSun(ctx, sun.altRad, sun.azCompassDeg);
+    fRows.set(keys[k], f.rows); fTotal.set(keys[k], f.total);
+    if(Date.now() - last > 30){ last = Date.now(); if(onProgress) onProgress((k+1) / keys.length); await layShadeYield(); }
+  }
+  const agg = layShadeAggregate(hr, fRows, fTotal);
+  return Object.assign(agg, {
+    tables: ctx.nTables, sampled: ctx.nSampled, nearObjects: ctx.nNear, bins: keys.length,
+    beamShare: hr.totalPoa ? 100 * hr.beamSum / hr.totalPoa : 0,
+    misaligned: hr.misaligned, sunUpHours: hr.sunUpDniHours,
+  });
+}
+
+// ── Shading loss estimate: fetching the weights, the button, the card, and adding it to System losses ──
+// Hourly beam (dn) and plane-of-array (poa) irradiance for THIS location come from PVWatts, at the layout's own GCR
+// (tracker backtracking changes POA). Cached while the inputs that shape it don't change, so re-checking after
+// editing a tree costs no extra request.
+async function layShadeFetchWeights(gcr){
+  const key = [v('lat'), v('lon'), s('array_type'), layTableType === 'FT' ? layG('lay-tilt') : 0, layG('lay-azimuth'), (gcr || 0).toFixed(3)].join('|');
+  if(_layShadeWeightsCache && _layShadeWeightsCache.key === key) return _layShadeWeightsCache.w;
+  const gcrEl = document.getElementById('gcr'), orig = gcrEl.value;
+  if(gcr > 0) gcrEl.value = gcr.toFixed(3);          // fetchPVWatts reads it from here (the sweep does the same)
+  let data;
+  try{ data = await fetchPVWatts(); } finally { gcrEl.value = orig; }
+  const o = data.outputs || {};
+  if(!o.dn || !o.poa || o.dn.length !== 8760 || o.poa.length !== 8760)
+    throw new Error('PVWatts did not return hourly beam and plane-of-array irradiance for this location.');
+  const si = data.station_info || {}, stz = Number(si.tz);
+  const w = { dn:o.dn, poa:o.poa, tz: isFinite(stz) ? stz : Math.round(v('lon')/15), station: [si.city, si.state].filter(Boolean).join(', ') };
+  _layShadeWeightsCache = { key, w };
+  return w;
+}
+
+// 1 decimal normally, 2 below 1% — and the number we ADD to losses is exactly the one shown.
+function layShadeFmt(pct){ return pct < 1 ? pct.toFixed(2) : pct.toFixed(1); }
+
+let _layShadeGeomVersion = 0;
+function layShadeMarkStale(){
+  _layShadeGeomVersion++;
+  if(layShadeResult && !layShadeResult.stale){ layShadeResult.stale = true; layShadeRenderCard(); }
+}
+// Anything that changes what's on the site (tables, obstructions, BESS): redraw the 2D shadows and flag the estimate.
+function layGeometryChanged(){ layShadowsRefresh(); layShadeMarkStale(); }
+
+function layShadeSetStatus(msg, kind){
+  const el = document.getElementById('lay-shade-status');
+  if(!el) return;
+  el.textContent = msg || '';
+  el.className = 'lay-shade-status' + (kind ? ' ' + kind : '');
+}
+
+async function layCheckShadeLoss(){
+  if(_layShadeRunning) return;
+  const btn = document.getElementById('lay-shade-btn');
+  const geom = layShadeGeometry();
+  if(!geom || !geom.tables.length){ layShadeSetStatus('Generate a layout first — there are no tables to check.', 'err'); return; }
+  const version = _layShadeGeomVersion;
+  _layShadeRunning = true;
+  if(btn) btn.disabled = true;
+  try{
+    const lat = v('lat'), lon = v('lon');
+    if(!lat || !lon) throw new Error('Latitude and longitude required');
+    layShadeSetStatus('Getting hourly sun data…');
+    const w = await layShadeFetchWeights(geom.gcr);
+    layShadeSetStatus('Computing… 0%');
+    const res = await layShadeEstimate({ geom, dn:w.dn, poa:w.poa, tz:w.tz, lat, lon,
+      onProgress: p => layShadeSetStatus(`Computing… ${Math.round(p*100)}%`) });
+    const warns = [];
+    if((layTableType === 'SAT') !== (s('array_type') === '3'))
+      warns.push(`PV System is set to ${s('array_type') === '3' ? 'tracker' : 'fixed tilt'}, but the layout is ${layTableType === 'SAT' ? 'trackers' : 'fixed tilt'}.`);
+    if(res.sunUpHours > 0 && res.misaligned / res.sunUpHours > 0.01)
+      warns.push('Weather and sun timing look out of step — treat this number with caution.');
+    if(layTableType === 'SAT' && !(geom.gcr > 0)) warns.push('Layout GCR unknown — tracker backtracking not applied.');
+    layShadeResult = Object.assign(res, { station:w.station, warns, tableType:layTableType, stale: version !== _layShadeGeomVersion });
+    layShadeSetStatus('');
+    layShadeRenderCard();
+  }catch(e){
+    layShadeSetStatus('✗ ' + e.message, 'err');
+  }finally{
+    _layShadeRunning = false;
+    if(btn) btn.disabled = false;
+  }
+}
+
+function layShadeRenderCard(){
+  const $ = id => document.getElementById(id);
+  const res = layShadeResult;
+  if(!$('lay-shade-result')) return;
+  $('lay-shade-result').style.display = res ? '' : 'none';
+  const applied = $('lay-shade-applied');
+  if(applied){
+    applied.style.display = layShadeApplied != null ? '' : 'none';
+    applied.textContent = layShadeApplied != null ? `In System losses now: +${layShadeFmt(layShadeApplied)}% from the shading estimate` : '';
+  }
+  if(res){
+    const shown = layShadeFmt(res.pct);
+    $('lay-shade-pct').textContent = shown + '%';
+    $('lay-shade-break').textContent = `Row-to-row ${layShadeFmt(res.rowsPct)}%  ·  Trees / buildings / BESS ${layShadeFmt(res.objectsPct)}%`;
+    $('lay-shade-meta').textContent = `${res.tables.toLocaleString()} tables${res.sampled < res.tables ? ` (${res.sampled.toLocaleString()} evaluated)` : ''}` +
+      `${res.station ? '  ·  ' + res.station : ''}  ·  ${res.tableType === 'SAT' ? 'trackers' : 'fixed tilt'}`;
+    const warn = $('lay-shade-warn');
+    warn.style.display = res.warns && res.warns.length ? '' : 'none';
+    warn.textContent = (res.warns || []).join(' ');
+    $('lay-shade-stale').style.display = res.stale ? '' : 'none';
+    const val = parseFloat(shown), same = layShadeApplied != null && Math.abs(layShadeApplied - val) < 1e-9;
+    const apply = $('lay-shade-apply');
+    apply.textContent = same ? `✓ ${shown}% is in System losses`
+      : layShadeApplied != null ? `Update System losses: ${layShadeFmt(layShadeApplied)}% → ${shown}%` : `Add ${shown}% to System losses`;
+    apply.disabled = same || !(val > 0);
+    $('lay-shade-remove').style.display = layShadeApplied != null ? '' : 'none';
+  }
+  layShadeUpdateHint();
+}
+
+// Add (or REPLACE the earlier addition of) the estimate in the System losses field — never stacks on itself.
+function layShadeApplyToLosses(){
+  if(!layShadeResult) return;
+  const el = document.getElementById('losses');
+  const cur = parseFloat(el.value);
+  if(!isFinite(cur)) return;
+  const add = parseFloat(layShadeFmt(layShadeResult.pct));
+  const base = cur - (layShadeApplied || 0);
+  el.value = Math.round((base + add) * 100) / 100;
+  layShadeApplied = add;
+  layUpdateFieldIndicator('losses');
+  layShadeRenderCard();
+}
+function layShadeRemoveFromLosses(){
+  if(layShadeApplied == null) return;
+  const el = document.getElementById('losses');
+  const cur = parseFloat(el.value);
+  if(isFinite(cur)) el.value = Math.round(Math.max(0, cur - layShadeApplied) * 100) / 100;
+  layShadeApplied = null;
+  layUpdateFieldIndicator('losses');
+  layShadeRenderCard();
+}
+// The note under the System losses field (Step 2).
+function layShadeUpdateHint(){
+  const el = document.getElementById('losses-shade-hint');
+  if(!el) return;
+  el.textContent = layShadeApplied != null
+    ? `Includes +${layShadeFmt(layShadeApplied)}% shading from the layout check.`
+    : 'Estimate shading from your layout: Site Layout → ☂ Check shading losses.';
 }
 
 // ── KMZ / KML reference layer(s) ──────────────────────────
@@ -4101,11 +5304,42 @@ function lay3DUpdateSunAndShadows(){
 let _kmzRefFiles = [];   // [{fileName, layerGroup, summary}]
 let _kmzBoundaryCandidates = []; // [{fileName, latlngs, leafletLayer, label, used}] - polygons only, 3+ points
 
+// A colour per KMZ/KML import, so several files can be told apart on the map. The first is the original
+// amber, so a single file looks exactly as it always did. Chosen to stay clear of the blue site-layout
+// boundary (#3b82f6) and the red obstructions (#ef4444). A new file takes the first colour not already
+// in use (so removing a file frees its colour); only if every colour is taken does it start repeating.
+const KMZ_PALETTE = ['#f59e0b','#a78bfa','#34d399','#22d3ee','#f472b6','#a3e635'];
+function kmzNextColor(){
+  const used = new Set(_kmzRefFiles.map(f => f.color));
+  return KMZ_PALETTE.find(col => !used.has(col)) || KMZ_PALETTE[_kmzRefFiles.length % KMZ_PALETTE.length];
+}
+
+// KMZ polygons can be picked as the site boundary ONLY on the Site Layout step. Before that (Step 1 where
+// they're uploaded, and Steps 2-3, 5-6) they are plain reference outlines: no "click to use" hover hint, no
+// pointer cursor, and clicks fall straight through to the map (so Step 1 can still drop the location pin on
+// top of a parcel). setMapMode() flips this as the user moves between steps.
+let _kmzPickable = false;
+function kmzApplyPickable(layer){
+  if(!layer) return;
+  const el = layer.getElement && layer.getElement();   // the SVG path (exists once the layer is on the map)
+  if(_kmzPickable){
+    if(!layer.getTooltip()) layer.bindTooltip('Click to use as Site Layout boundary', {sticky:true});
+    if(el) el.style.pointerEvents = '';                // back to Leaflet's default (interactive)
+  } else {
+    layer.unbindTooltip();                             // also closes it if it's currently showing
+    if(el) el.style.pointerEvents = 'none';            // no hover, no pointer cursor, click goes to the map beneath
+  }
+}
+function kmzSetBoundaryPickable(on){
+  _kmzPickable = !!on;
+  _kmzBoundaryCandidates.forEach(cd => kmzApplyPickable(cd.leafletLayer));
+}
+
 function kmzHandleDrop(e){
   e.preventDefault();
   document.getElementById('kmz-drop-zone').classList.remove('drag-over');
   const files = Array.from(e.dataTransfer.files || []);
-  files.forEach(f => kmzHandleFile(f));
+  files.forEach(f => refImgIsImageFile(f) ? refImgHandleFile(f) : kmzHandleFile(f));
 }
 
 async function kmzHandleFile(file){
@@ -4168,6 +5402,7 @@ function kmzRenderKML(kmlText, fileName){
   // New layer group for THIS file — does NOT clear previously loaded files,
   // so multiple KMZs (e.g. boundary + environmental data) can coexist.
   const layerGroup = L.layerGroup().addTo(_map);
+  const color = kmzNextColor();   // this file's colour (see KMZ_PALETTE)
 
   const fileLatLngs = [];
   let polyCount = 0, lineCount = 0, pointCount = 0;
@@ -4181,21 +5416,30 @@ function kmzRenderKML(kmlText, fileName){
       if(lls.length < 3) return;
       polyIdxInFile++;
       const polyLayer = L.polygon(lls, {
-        color: '#f59e0b',       // amber outline — distinct from blue layout boundary
+        color,                  // this file's colour (the first is amber — distinct from the blue layout boundary)
         weight: 2,
-        fillColor: '#f59e0b',
+        fillColor: color,
         fillOpacity: 0.08,
         dashArray: '6 4',
       }).addTo(layerGroup);
       lls.forEach(ll => fileLatLngs.push(ll));
       polyCount++;
-      const candIdx = _kmzBoundaryCandidates.length;
-      _kmzBoundaryCandidates.push({
+      const cand = {
         fileName, latlngs: lls.map(ll=>({lat:ll.lat,lng:ll.lng})),
-        leafletLayer: polyLayer, label: `Polygon ${polyIdxInFile} — ${lls.length} pts`, used: false,
+        leafletLayer: polyLayer, label: `Polygon ${polyIdxInFile} — ${lls.length} pts`, used: false, color,
+      };
+      _kmzBoundaryCandidates.push(cand);
+      kmzApplyPickable(polyLayer);   // inert unless we're currently on Site Layout
+      // Leaflet builds a NEW svg element each time a layer is re-added to the map (e.g. a file hidden then
+      // shown again), which would silently drop the "ignore the mouse" setting — so reapply on every add.
+      polyLayer.on('add', () => kmzApplyPickable(polyLayer));
+      polyLayer.on('click', () => {
+        if(!_kmzPickable || _layDrawing) return;   // not on Site Layout, or a draw/measure/edit tool is using the click
+        // Look the candidate up NOW rather than remembering its index from creation: removing an earlier
+        // file shifts the list, and a stale index would pick the wrong shape (or nothing).
+        const idx = _kmzBoundaryCandidates.indexOf(cand);
+        if(idx >= 0) layUseKmzAsBoundary(idx);
       });
-      polyLayer.bindTooltip('Click to use as Site Layout boundary', {sticky:true});
-      polyLayer.on('click', () => layUseKmzAsBoundary(candIdx));
     });
   });
 
@@ -4203,7 +5447,7 @@ function kmzRenderKML(kmlText, fileName){
   kmlDoc.querySelectorAll('LineString coordinates').forEach(coordNode => {
     const lls = kmzParseCoords(coordNode.textContent);
     if(lls.length < 2) return;
-    L.polyline(lls, {color:'#f59e0b', weight:2, dashArray:'6 4'}).addTo(layerGroup);
+    L.polyline(lls, {color, weight:2, dashArray:'6 4'}).addTo(layerGroup);
     lls.forEach(ll => fileLatLngs.push(ll));
     lineCount++;
   });
@@ -4213,7 +5457,7 @@ function kmzRenderKML(kmlText, fileName){
     const lls = kmzParseCoords(coordNode.textContent);
     if(!lls.length) return;
     L.circleMarker(lls[0], {
-      radius: 5, color: '#f59e0b', fillColor: '#f59e0b', fillOpacity: 0.7, weight: 1
+      radius: 5, color, fillColor: color, fillOpacity: 0.7, weight: 1
     }).addTo(layerGroup);
     fileLatLngs.push(lls[0]);
     pointCount++;
@@ -4234,15 +5478,16 @@ function kmzRenderKML(kmlText, fileName){
   if(pointCount) parts.push(pointCount + ' point' + (pointCount>1?'s':''));
   const summary = parts.join(', ');
 
-  _kmzRefFiles.push({ fileName, layerGroup, summary });
+  _kmzRefFiles.push({ fileName, layerGroup, summary, color, visible:true });
 
   status.className = 'kmz-ref-status ok';
   status.textContent = '';
 
-  // Fit map to the union of ALL loaded reference files so far, not just
-  // this one — keeps everything visible when multiple files are loaded.
+  // Fit map to the union of all VISIBLE reference files so far, not just
+  // this one — keeps everything you can see in view when multiple files are loaded.
   const unionLatLngs = [];
   _kmzRefFiles.forEach(f => {
+    if(f.visible === false) return;   // a file you've hidden shouldn't decide where the map zooms
     f.layerGroup.eachLayer(l => {
       if(l.getLatLngs){
         const raw = l.getLatLngs();
@@ -4275,16 +5520,36 @@ function kmzRenderFileList(){
   container.style.display = 'block';
   container.innerHTML = _kmzRefFiles.map((f,i) =>
     `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;background:var(--bg3);border-radius:4px;margin-bottom:3px;font-family:var(--mono);font-size:10px">
-      <span style="color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">✓ ${f.fileName} — ${f.summary}</span>
-      <button onclick="kmzRemoveFile(${i})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:12px;padding:0 4px;flex-shrink:0">✕</button>
+      <span style="display:flex;align-items:center;gap:6px;min-width:0">
+        <span title="This file's colour on the map" style="width:10px;height:10px;border-radius:2px;background:${f.color};flex-shrink:0"></span>
+        <span style="color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">✓ ${f.fileName} — ${f.summary}</span>
+      </span>
+      <span style="display:flex;align-items:center;gap:2px;flex-shrink:0">
+        <button title="${f.visible === false ? 'Show on map' : 'Hide on map'}" onclick="kmzToggleVisible(${i})" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:12px;padding:0 4px">${f.visible === false ? '🚫' : '👁'}</button>
+        <button onclick="kmzRemoveFile(${i})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:12px;padding:0 4px">✕</button>
+      </span>
     </div>`
   ).join('') + (_kmzRefFiles.length > 1 ? `<button class="kmz-clear-btn" onclick="kmzClear()" style="margin-top:2px">✕ Clear all</button>` : '');
+}
+
+// Show/hide a whole import on the map (its shapes stay loaded, and still appear in the Site Layout shape picker).
+function kmzSetVisible(f, vis){
+  if(!f || !f.layerGroup || !_map) return;
+  f.visible = !!vis;
+  if(f.visible){ if(!_map.hasLayer(f.layerGroup)) f.layerGroup.addTo(_map); }
+  else if(_map.hasLayer(f.layerGroup)) _map.removeLayer(f.layerGroup);
+  kmzRenderFileList();
+}
+function kmzToggleVisible(idx){
+  const f = _kmzRefFiles[idx];
+  if(f) kmzSetVisible(f, f.visible === false);   // hidden -> show, anything else -> hide
 }
 
 function kmzRemoveFile(idx){
   const f = _kmzRefFiles[idx];
   if(f && f.layerGroup && _map) _map.removeLayer(f.layerGroup);
-  if(f) _kmzBoundaryCandidates = _kmzBoundaryCandidates.filter(c => c.fileName !== f.fileName);
+  // Drop exactly this file's shapes. Matching on file NAME removed every same-named import's shapes from the picker.
+  if(f) _kmzBoundaryCandidates = _kmzBoundaryCandidates.filter(c => !(f.layerGroup && f.layerGroup.hasLayer(c.leafletLayer)));
   _kmzRefFiles.splice(idx, 1);
   kmzRenderFileList();
   layRenderKmzBoundaryPicker();
@@ -4302,6 +5567,556 @@ function kmzClear(){
   const inp = document.getElementById('kmz-file-input');
   if(inp) inp.value = '';
 }
+
+// ══ Reference images ══════════════════════════════════════════════════════
+// A site plan / survey / scanned drawing placed on the shared map (_map — NOT
+// layMap, which only exists once Site Layout has been opened). Each image is
+// defined by its center, real-world size in meters, and a clockwise rotation,
+// so it stays put and scales correctly as the map zooms.
+//
+// Click an image to select it: corner squares scale it 1:1 (proportional),
+// edge dots stretch it wide/narrow or tall/short, the ⟳ handle rotates it
+// (Shift = 15° steps), and dragging the image moves it. An UNSELECTED image
+// never steals map panning — a press only selects it if the pointer doesn't
+// travel — so a big plan can sit under your boundary drawing without getting
+// in the way. It also steps aside for the drawing/measure tools and BESS
+// placement, which all need the map's click.
+const REF_IMG_MIN_M = 1;              // smallest allowed side length (meters)
+const REF_IMG_MAX_PX = 2048;          // larger uploads are downscaled to this on import
+const REF_IMG_HANDLE_OFFSET_PX = 34;  // how far the rotate handle floats above the top edge
+const REF_IMG_DRAG_PX = 4;            // pointer travel before a press counts as a drag
+const REF_IMG_SNAP_DEG = 15;
+// handle key -> [fx, fy] (fraction of half-extent along image-right / image-up)
+const REF_IMG_CORNERS = { tl:[-1,1], tr:[1,1], br:[1,-1], bl:[-1,-1] };
+const REF_IMG_EDGES   = { l:['x',-1], r:['x',1], t:['y',1], b:['y',-1] };
+
+// ── pure geometry (local meters; image center = origin when called from an op) ──
+// g = {cx, cy, w, h, rot}. rot is CLOCKWISE degrees (like CSS rotate). In
+// east/north meters the image's right axis is (cosθ, -sinθ), its up axis (sinθ, cosθ).
+function refImgAxes(rotDeg){
+  const a = rotDeg*Math.PI/180;
+  return { r:{x:Math.cos(a), y:-Math.sin(a)}, u:{x:Math.sin(a), y:Math.cos(a)} };
+}
+function refImgPoint(g, fx, fy){ // point at (fx,fy) of the half-extents; fy=+1 is the TOP edge
+  const {r,u} = refImgAxes(g.rot);
+  return { x:g.cx + fx*(g.w/2)*r.x + fy*(g.h/2)*u.x,
+           y:g.cy + fx*(g.w/2)*r.y + fy*(g.h/2)*u.y };
+}
+function refImgNormDeg(d){
+  d = ((d + 180) % 360 + 360) % 360 - 180;
+  return d === -180 ? 180 : d;
+}
+// Corner handle: uniform scale about the OPPOSITE corner (which stays fixed).
+function refImgScaleCorner(g0, fx, fy, P){
+  const A = refImgPoint(g0, -fx, -fy), C = refImgPoint(g0, fx, fy);
+  const dx = C.x-A.x, dy = C.y-A.y, D2 = dx*dx + dy*dy;
+  let s = ((P.x-A.x)*dx + (P.y-A.y)*dy) / D2;      // pointer projected onto the diagonal
+  s = Math.max(s, REF_IMG_MIN_M / Math.min(g0.w, g0.h));
+  return { cx:A.x + s*(g0.cx-A.x), cy:A.y + s*(g0.cy-A.y), w:g0.w*s, h:g0.h*s, rot:g0.rot };
+}
+// Edge handle: stretch ONE axis; the opposite edge stays fixed, the other dimension untouched.
+// axis 'x' = width (sign +1 right edge / -1 left), 'y' = height (+1 top / -1 bottom).
+function refImgStretchEdge(g0, axis, sign, P){
+  const {r,u} = refImgAxes(g0.rot);
+  const ax = axis === 'x' ? r : u;
+  const dir = { x:sign*ax.x, y:sign*ax.y };
+  const A = axis === 'x' ? refImgPoint(g0, -sign, 0) : refImgPoint(g0, 0, -sign);
+  const len = Math.max(REF_IMG_MIN_M, (P.x-A.x)*dir.x + (P.y-A.y)*dir.y);
+  const g = { cx:A.x + dir.x*len/2, cy:A.y + dir.y*len/2, w:g0.w, h:g0.h, rot:g0.rot };
+  if(axis === 'x') g.w = len; else g.h = len;
+  return g;
+}
+function refImgRotateBy(g0, deltaDeg, snapDeg){
+  let rot = g0.rot + deltaDeg;
+  if(snapDeg) rot = Math.round(rot/snapDeg)*snapDeg;
+  return { cx:g0.cx, cy:g0.cy, w:g0.w, h:g0.h, rot:refImgNormDeg(rot) };
+}
+function refImgTargetSize(w, h, maxPx){
+  const k = Math.min(1, maxPx/Math.max(w,h));
+  return { w:Math.max(1,Math.round(w*k)), h:Math.max(1,Math.round(h*k)), scaled:k < 1 };
+}
+function refImgIsDrag(a, b){ const dx=b.x-a.x, dy=b.y-a.y; return dx*dx+dy*dy >= REF_IMG_DRAG_PX*REF_IMG_DRAG_PX; }
+function refImgGeom(m){ return { cx:0, cy:0, w:m.widthM, h:m.heightM, rot:m.rotationDeg }; }
+function refImgEsc(s){ return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+
+function refImgEnsureMap(){
+  if(!_map && typeof initMap === 'function') initMap();
+  return _map;
+}
+function refImgCenterLL(m){ return L.latLng(m.centerLat, m.centerLng); }
+// World position of a point on the image (for handles / bounds).
+function refImgWorldPoint(m, fx, fy){
+  const c = refImgCenterLL(m);
+  return layXY2LL(refImgPoint(refImgGeom(m), fx, fy), c, c.lat);
+}
+function refImgCornerLatLngs(m){
+  return [[-1,1],[1,1],[1,-1],[-1,-1]].map(([fx,fy]) => refImgWorldPoint(m, fx, fy));
+}
+
+// Pixels per meter at a location, measured over 100 m with UNROUNDED projection.
+// (latLngToLayerPoint / latLngToContainerPoint round to whole pixels, so measuring
+// 1 m with them gives an integer scale — ~10% off at zoom 18, and 0 below zoom ~16.)
+function refImgPxPerM(map, c){
+  const p0 = map.project(c);
+  const p1 = map.project(L.latLng(c.lat, c.lng + 100/layMPerLng(c.lat)));
+  return Math.hypot(p1.x-p0.x, p1.y-p0.y)/100 || 1;   // Mercator is conformal: same scale north-south
+}
+
+// ── the rotatable image layer ──
+// Leaflet's ImageOverlay can only be axis-aligned, so this places a plain <img>
+// itself: translate its center to the right pixel, rotate, scale — and follows
+// zoom animation the same way ImageOverlay does (scaling the current-zoom box
+// about its center toward the new zoom's center point).
+// Built lazily, on first use: this file's other top-level code never touches `L`, so if Leaflet
+// failed to load the rest of the app (PV / BESS steps) must still start. Only the map features
+// should fail in that case, not the whole script.
+let _RefImageLayerClass = null;
+function refImgLayerClass(){
+  if(_RefImageLayerClass) return _RefImageLayerClass;
+  _RefImageLayerClass = L.Layer.extend({
+  options: { pane:'refImagePane' },
+  initialize: function(model){ this._m = model; },
+  onAdd: function(map){
+    if(!map.getPane('refImagePane')){ map.createPane('refImagePane').style.zIndex = 250; } // above tiles, below vectors (400)
+    const el = this._el = L.DomUtil.create('img', 'lay-ref-image leaflet-zoom-animated leaflet-interactive');
+    el.alt = this._m.name || 'Reference image';
+    el.draggable = false;
+    el.style.cssText += ';position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:50% 50%;pointer-events:auto;user-select:none;-webkit-user-drag:none';
+    el.src = this._m.dataUrl;
+    map.getPane('refImagePane').appendChild(el);
+    this.addInteractiveTarget(el);   // lets Leaflet route mousedown/click on the <img> to this layer's listeners
+    this._applyOpacity();
+    this._reset();
+  },
+  onRemove: function(){
+    if(this._el){ this.removeInteractiveTarget(this._el); L.DomUtil.remove(this._el); this._el = null; }
+  },
+  getEvents: function(){ return { zoom:this._reset, viewreset:this._reset, zoomanim:this._animateZoom }; },
+  refresh: function(){ if(this._el){ this._applyOpacity(); this._reset(); } },
+  _applyOpacity: function(){ this._el.style.opacity = this._m.opacity; },
+  _pxPerM: function(){ return refImgPxPerM(this._map, refImgCenterLL(this._m)); },
+  _place: function(c, w, h, scale){
+    this._el.style.transform = `translate3d(${c.x - w/2}px,${c.y - h/2}px,0) rotate(${this._m.rotationDeg}deg) scale(${scale})`;
+  },
+  _reset: function(){
+    if(!this._el || !this._map) return;
+    const k = this._pxPerM();
+    this._w = this._m.widthM*k; this._h = this._m.heightM*k;
+    this._el.style.width = this._w + 'px';
+    this._el.style.height = this._h + 'px';
+    const map = this._map;
+    this._place(map.project(refImgCenterLL(this._m)).subtract(map.getPixelOrigin()), this._w, this._h, 1); // unrounded, like the size
+  },
+  _animateZoom: function(e){
+    if(!this._el) return;
+    const map = this._map;
+    const c = map._latLngToNewLayerPoint(refImgCenterLL(this._m), e.zoom, e.center);
+    this._place(c, this._w, this._h, map.getZoomScale(e.zoom));
+  },
+  });
+  return _RefImageLayerClass;
+}
+
+// ── model ──
+function refImgAdd(f, opts){
+  const map = refImgEnsureMap();
+  const m = {
+    id: 'ri_' + (++_refImgSeq),
+    name: f.name || 'Reference image',
+    dataUrl: f.dataUrl, natW: f.natW, natH: f.natH,
+    centerLat: f.centerLat, centerLng: f.centerLng,
+    widthM: f.widthM, heightM: f.heightM,
+    rotationDeg: refImgNormDeg(f.rotationDeg || 0),
+    opacity: f.opacity != null ? f.opacity : 0.7,
+    visible: f.visible !== false,
+    keepAspect: true,
+    layer: null,
+  };
+  m.layer = new (refImgLayerClass())(m);
+  refImgBindLayerEvents(m);
+  refImages.push(m);
+  if(m.visible && map) m.layer.addTo(map);
+  refImgBindGlobalHandlers();
+  refImgRenderList();
+  if(opts && opts.select) refImgSelect(m);
+  return m;
+}
+function refImgFind(id){ return refImages.find(m => m.id === id) || null; }
+
+function refImgRemove(m){
+  if(!m) return;
+  if(refImgSelected === m) refImgDeselect();
+  if(m.layer && _map && _map.hasLayer(m.layer)) _map.removeLayer(m.layer);
+  refImages = refImages.filter(x => x !== m);
+  refImgRenderList();
+}
+function refImgSetVisible(m, vis){
+  if(!m) return;
+  m.visible = !!vis;
+  if(!_map) return;
+  if(m.visible){ if(!_map.hasLayer(m.layer)) m.layer.addTo(_map); }
+  else { if(refImgSelected === m) refImgDeselect(); if(_map.hasLayer(m.layer)) _map.removeLayer(m.layer); }
+  refImgRenderList();
+}
+function refImgSerialize(){
+  return refImages.map(m => ({
+    name:m.name, dataUrl:m.dataUrl, natW:m.natW, natH:m.natH,
+    centerLat:m.centerLat, centerLng:m.centerLng, widthM:m.widthM, heightM:m.heightM,
+    rotationDeg:m.rotationDeg, opacity:m.opacity, visible:m.visible,
+  }));
+}
+function refImgRestore(list){
+  refImgDeselect();
+  refImages.slice().forEach(m => refImgRemove(m));
+  (Array.isArray(list) ? list : []).forEach(f => {
+    const ok = f && typeof f.dataUrl === 'string' && f.dataUrl.startsWith('data:image/')
+      && isFinite(f.centerLat) && isFinite(f.centerLng) && f.widthM > 0 && f.heightM > 0;
+    if(ok) refImgAdd(f);
+  });
+}
+
+// ── selection + handles ──
+function refImgSelect(m){
+  if(!m || !_map) return;
+  if(refImgSelected === m){ refImgSyncToolbar(); return; }
+  refImgDeselect();
+  if(typeof layDeselectObstruction === 'function') layDeselectObstruction(); // one thing being edited at a time
+  if(!m.visible) refImgSetVisible(m, true);
+  refImgSelected = m;
+  refImgBuildHandles();
+  refImgUpdateHandles();
+  refImgSyncToolbar();
+  refImgRenderList();
+}
+function refImgDeselect(){
+  const had = refImgSelected;
+  refImgSelected = null;
+  refImgHandleMarkers = {}; refImgOutline = null; refImgStem = null;
+  if(refImgHandleGroup) refImgHandleGroup.clearLayers();
+  refImgSyncToolbar();
+  if(had) refImgRenderList();
+}
+function refImgBuildHandles(){
+  if(!refImgHandleGroup) refImgHandleGroup = L.layerGroup();
+  if(!_map.hasLayer(refImgHandleGroup)) refImgHandleGroup.addTo(_map);
+  refImgHandleGroup.clearLayers();
+  refImgHandleMarkers = {};
+  refImgOutline = L.polygon([[0,0],[0,0],[0,0]], { color:'#3b82f6', weight:1.5, dashArray:'5 4', fill:false, interactive:false });
+  refImgStem = L.polyline([[0,0],[0,0]], { color:'#f59e0b', weight:1.5, interactive:false });
+  refImgHandleGroup.addLayer(refImgOutline).addLayer(refImgStem);
+  const mk = (key, cls, size, html, title) => {
+    const marker = L.marker([0,0], {
+      icon: L.divIcon({ className:'ref-img-handle ' + cls, html, iconSize:[size,size], iconAnchor:[size/2,size/2] }),
+      keyboard:false, zIndexOffset:1100, title,
+    });
+    marker.on('mousedown', ev => refImgStartHandleOp(ev, key));
+    refImgHandleGroup.addLayer(marker);
+    refImgHandleMarkers[key] = marker;
+  };
+  Object.keys(REF_IMG_CORNERS).forEach(k => mk(k, 'corner', 12, '', 'Drag to scale (keeps proportions)'));
+  Object.keys(REF_IMG_EDGES).forEach(k => mk(k, 'edge', 10, '',
+    REF_IMG_EDGES[k][0] === 'x' ? 'Drag to stretch wider / narrower' : 'Drag to stretch taller / shorter'));
+  mk('rot', 'rot', 20, '⟳', 'Drag to rotate (hold Shift for 15° steps)');
+}
+// Re-places every handle from the model. Called on every change and on zoom
+// (the rotate handle keeps a fixed PIXEL offset above the top edge).
+function refImgUpdateHandles(){
+  const m = refImgSelected;
+  if(!m || !_map || !refImgOutline) return;
+  const pos = {};
+  Object.keys(REF_IMG_CORNERS).forEach(k => { const [fx,fy] = REF_IMG_CORNERS[k]; pos[k] = refImgWorldPoint(m, fx, fy); });
+  pos.l = refImgWorldPoint(m,-1,0); pos.r = refImgWorldPoint(m,1,0);
+  pos.t = refImgWorldPoint(m,0,1);  pos.b = refImgWorldPoint(m,0,-1);
+  const {u} = refImgAxes(m.rotationDeg);
+  const tm = _map.latLngToContainerPoint(pos.t);
+  pos.rot = _map.containerPointToLatLng(L.point(tm.x + u.x*REF_IMG_HANDLE_OFFSET_PX, tm.y - u.y*REF_IMG_HANDLE_OFFSET_PX)); // north is -y on screen
+  Object.keys(refImgHandleMarkers).forEach(k => refImgHandleMarkers[k].setLatLng(pos[k]));
+  refImgOutline.setLatLngs([pos.tl, pos.tr, pos.br, pos.bl]);
+  refImgStem.setLatLngs([pos.t, pos.rot]);
+}
+
+// ── interaction ──
+function refImgInputBlocked(){
+  // Let the draw/measure tools and BESS placement have the map's clicks.
+  return (typeof _layDrawing !== 'undefined' && _layDrawing) ||
+         (typeof layBessPlacingMode !== 'undefined' && layBessPlacingMode);
+}
+function refImgBindLayerEvents(m){
+  m.layer.on('mousedown', function(e){
+    if(refImgInputBlocked() || (e.originalEvent && e.originalEvent.button !== 0)) return;
+    const selected = refImgSelected === m;
+    _refImgOp = {
+      kind: selected ? 'move' : 'press', m, moved:false,
+      startPt: e.containerPoint, startLatLng: e.latlng, center0: refImgCenterLL(m),
+    };
+    if(selected){
+      _map.dragging.disable();                       // moving the image, not panning the map
+      if(e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
+    }
+    // unselected: leave map panning alone — it only becomes a "select" if the pointer doesn't travel
+  });
+  m.layer.on('click', function(e){
+    if(refImgInputBlocked()) return;                 // pass the click through to the active tool
+    L.DomEvent.stopPropagation(e);                   // consumed: don't let the map treat it as "empty map"
+  });
+}
+function refImgStartHandleOp(ev, key){
+  if(refImgInputBlocked() || (ev.originalEvent && ev.originalEvent.button !== 0)) return;
+  const m = refImgSelected;
+  if(!m) return;
+  const center0 = refImgCenterLL(m);
+  const op = {
+    kind: key === 'rot' ? 'rotate' : (REF_IMG_CORNERS[key] ? 'corner' : 'edge'),
+    key, m, moved:true, center0, lat0:center0.lat, g0:refImgGeom(m),
+  };
+  if(op.kind === 'rotate'){
+    const cp = _map.latLngToContainerPoint(center0);
+    op.cp = cp;
+    op.startAngle = Math.atan2(ev.containerPoint.y - cp.y, ev.containerPoint.x - cp.x)*180/Math.PI;
+  }
+  _refImgOp = op;
+  _map.dragging.disable();
+  if(ev.originalEvent) L.DomEvent.stopPropagation(ev.originalEvent);
+}
+// Writes a new geometry (expressed in meters about op.center0) back into the model.
+function refImgApplyGeom(m, g, center0, lat0){
+  const c = layXY2LL({x:g.cx, y:g.cy}, center0, lat0);
+  m.centerLat = c.lat; m.centerLng = c.lng;
+  m.widthM = g.w; m.heightM = g.h; m.rotationDeg = refImgNormDeg(g.rot);
+  if(m.layer) m.layer.refresh();
+  refImgUpdateHandles();
+  refImgSyncToolbar();
+}
+function refImgOnMouseMove(e){
+  const op = _refImgOp;
+  if(!op) return;
+  if(op.kind === 'press' || op.kind === 'move'){
+    if(!op.moved){
+      if(!refImgIsDrag(op.startPt, e.containerPoint)) return;   // still just a click
+      op.moved = true;
+    }
+    if(op.kind === 'move'){
+      const m = op.m;
+      m.centerLat = op.center0.lat + (e.latlng.lat - op.startLatLng.lat);
+      m.centerLng = op.center0.lng + (e.latlng.lng - op.startLatLng.lng);
+      if(m.layer) m.layer.refresh();
+      refImgUpdateHandles();
+    }
+    return;
+  }
+  const m = op.m;
+  let g;
+  if(op.kind === 'rotate'){
+    const now = Math.atan2(e.containerPoint.y - op.cp.y, e.containerPoint.x - op.cp.x)*180/Math.PI;
+    const snap = e.originalEvent && e.originalEvent.shiftKey ? REF_IMG_SNAP_DEG : 0;
+    g = refImgRotateBy(op.g0, now - op.startAngle, snap);
+  } else {
+    const P = layLL2XY(e.latlng, op.center0, op.lat0);
+    if(op.kind === 'corner'){ const [fx,fy] = REF_IMG_CORNERS[op.key]; g = refImgScaleCorner(op.g0, fx, fy, P); }
+    else { const [axis,sign] = REF_IMG_EDGES[op.key]; g = refImgStretchEdge(op.g0, axis, sign, P); }
+  }
+  refImgApplyGeom(m, g, op.center0, op.lat0);
+}
+function refImgOnMouseUp(){
+  const op = _refImgOp;
+  if(!op) return;
+  _refImgOp = null;
+  if(_map) _map.dragging.enable();
+  if(op.kind === 'press'){ if(!op.moved) refImgSelect(op.m); return; }   // a click (not a pan) selects
+  if(op.kind === 'move' && !op.moved){ refImgDeselect(); return; }       // plain click on the selected image toggles it off
+  // A handle drag (or an image move) is still followed by a browser `click`. The handle slides under the
+  // pointer, so the release usually lands on a different element than the press, the click goes to their
+  // common ancestor, and Leaflet reports it as a click on the EMPTY MAP — which on Step 1 means "drop the
+  // location pin here and pan/zoom to it". Swallow that one click (see refImgClickGate).
+  _refImgSwallowClick = true;
+  setTimeout(() => { _refImgSwallowClick = false; }, 0);   // nothing followed (e.g. released off-window): don't eat a later real click
+}
+// Capture-phase click gate (runs before Leaflet and every map click handler):
+//  • eats the single click that trails a handle drag / image move;
+//  • while an image is selected, a click on bare map just ends editing — it must not ALSO move the pin.
+// It leaves alone: the image and its handles (their own handlers deal with those), Leaflet controls (zoom
+// buttons), anything outside the map, and clicks while a draw/measure tool or BESS placement needs them.
+function refImgClickGate(ev){
+  if(_refImgSwallowClick){ _refImgSwallowClick = false; ev.stopPropagation(); ev.preventDefault(); return; }
+  if(!refImgSelected || !_map || refImgInputBlocked()) return;
+  const t = ev.target;
+  if(!t || !_map.getContainer().contains(t)) return;
+  if(t.closest && t.closest('.lay-ref-image, .ref-img-handle, .leaflet-control')) return;
+  refImgDeselect();
+  ev.stopPropagation();
+}
+// One-time map/document listeners shared by every image.
+function refImgBindGlobalHandlers(){
+  if(_refImgHandlersBound || !_map) return;
+  _refImgHandlersBound = true;
+  _map.on('mousemove', refImgOnMouseMove);
+  document.addEventListener('mouseup', refImgOnMouseUp);   // document-level: releasing off the map still ends the press
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && refImgSelected) refImgDeselect(); });
+  window.addEventListener('click', refImgClickGate, true);   // capture: before Leaflet sees the click
+  _map.on('zoomend', () => { if(refImgSelected) refImgUpdateHandles(); });
+}
+
+// ── toolbar ──
+function refImgSyncToolbar(){
+  const tb = document.getElementById('ref-img-toolbar');
+  if(!tb) return;
+  const m = refImgSelected;
+  tb.style.display = m ? 'flex' : 'none';
+  if(!m) return;
+  const setIdle = (id, val) => { const el = document.getElementById(id); if(el && document.activeElement !== el) el.value = val; };
+  document.getElementById('rit-name').textContent = m.name;
+  setIdle('rit-rot', (+m.rotationDeg).toFixed(1));
+  setIdle('rit-w', (m.widthM*LAY_FT).toFixed(1));
+  setIdle('rit-h', (m.heightM*LAY_FT).toFixed(1));
+  setIdle('rit-op', Math.round(m.opacity*100));
+  document.getElementById('rit-keep').checked = m.keepAspect;
+}
+function refImgTouch(m){ if(m.layer) m.layer.refresh(); refImgUpdateHandles(); refImgSyncToolbar(); }
+function refImgOnRotInput(v){
+  const m = refImgSelected, d = parseFloat(v);
+  if(!m || !isFinite(d)) return;
+  m.rotationDeg = refImgNormDeg(d);
+  refImgTouch(m);
+}
+function refImgOnSizeChange(which, v){
+  const m = refImgSelected, ft = parseFloat(v);
+  if(!m) return;
+  if(!isFinite(ft) || ft <= 0){ refImgSyncToolbar(); return; }
+  const target = Math.max(REF_IMG_MIN_M, ft/LAY_FT);
+  const k = which === 'w' ? target/m.widthM : target/m.heightM;
+  if(which === 'w'){ m.widthM = target; if(m.keepAspect) m.heightM = Math.max(REF_IMG_MIN_M, m.heightM*k); }
+  else             { m.heightM = target; if(m.keepAspect) m.widthM = Math.max(REF_IMG_MIN_M, m.widthM*k); }
+  refImgTouch(m);
+}
+function refImgOnKeepChange(on){ if(refImgSelected) refImgSelected.keepAspect = !!on; }
+function refImgOnOpacity(v){
+  const m = refImgSelected, pct = parseFloat(v);
+  if(!m || !isFinite(pct)) return;
+  m.opacity = Math.min(1, Math.max(0.1, pct/100));
+  if(m.layer) m.layer.refresh();
+}
+function refImgResetShape(){
+  const m = refImgSelected;
+  if(!m || !m.natW || !m.natH) return;
+  m.heightM = Math.max(REF_IMG_MIN_M, m.widthM*m.natH/m.natW);   // keep the width, restore the picture's own proportions
+  refImgTouch(m);
+}
+function refImgFitView(){
+  const m = refImgSelected;
+  if(!m || !_map) return;
+  _map.fitBounds(L.latLngBounds(refImgCornerLatLngs(m)), { padding:[60,60] });
+}
+function refImgRemoveSelected(){ refImgRemove(refImgSelected); }
+
+// ── Step 1 list ──
+function refImgRenderList(){
+  const el = document.getElementById('ref-img-list');
+  if(!el) return;
+  if(!refImages.length){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = 'block';
+  el.innerHTML = refImages.map(m => `
+    <div class="ref-img-row${m === refImgSelected ? ' sel' : ''}">
+      <img src="${m.dataUrl}" alt="">
+      <input type="text" value="${refImgEsc(m.name)}" title="Click to rename" onchange="refImgRename('${m.id}', this.value)">
+      <span class="rir-size">${Math.round(m.widthM*LAY_FT)} × ${Math.round(m.heightM*LAY_FT)} ft</span>
+      <button title="Edit on the map" onclick="refImgEditById('${m.id}')">✎</button>
+      <button title="${m.visible ? 'Hide' : 'Show'}" onclick="refImgToggleVisibleById('${m.id}')">${m.visible ? '👁' : '🚫'}</button>
+      <button class="rir-x" title="Remove" onclick="refImgRemoveById('${m.id}')">✕</button>
+    </div>`).join('');
+}
+function refImgRename(id, val){
+  const m = refImgFind(id);
+  if(!m) return;
+  m.name = (val || '').trim() || 'Reference image';
+  if(refImgSelected === m) refImgSyncToolbar();
+}
+function refImgEditById(id){
+  const m = refImgFind(id);
+  if(!m || !_map) return;
+  refImgSelect(m);
+  refImgFitView();
+}
+function refImgToggleVisibleById(id){ const m = refImgFind(id); if(m) refImgSetVisible(m, !m.visible); }
+function refImgRemoveById(id){ refImgRemove(refImgFind(id)); }
+
+// ── upload ──
+function refImgIsImageFile(f){
+  return /^image\/(png|jpe?g|webp|gif)$/i.test(f.type || '') || /\.(png|jpe?g|webp|gif)$/i.test(f.name || '');
+}
+function refImgStatus(msg, kind){
+  const el = document.getElementById('ref-img-status');
+  if(!el) return;
+  el.className = 'kmz-ref-status' + (kind ? ' ' + kind : '');
+  el.textContent = msg;
+}
+function refImgReadFile(file){
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.onerror = () => rej(new Error('Could not read the file'));
+    fr.readAsDataURL(file);
+  });
+}
+function refImgLoadImage(src){
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error('That file is not a readable image'));
+    im.src = src;
+  });
+}
+// Downscales big uploads so the project file (which embeds the image) stays a
+// sensible size. JPEGs stay JPEG; everything else re-encodes as PNG so line
+// work stays crisp. Small images are kept byte-for-byte.
+async function refImgPrepare(file){
+  const src = await refImgReadFile(file);
+  const im = await refImgLoadImage(src);
+  const nw = im.naturalWidth, nh = im.naturalHeight;
+  if(!nw || !nh) throw new Error('Image has no size');
+  const t = refImgTargetSize(nw, nh, REF_IMG_MAX_PX);
+  if(!t.scaled && file.size <= 1.5*1024*1024) return { dataUrl:src, natW:nw, natH:nh };
+  const cv = document.createElement('canvas');
+  cv.width = t.w; cv.height = t.h;
+  cv.getContext('2d').drawImage(im, 0, 0, t.w, t.h);
+  const jpeg = /jpe?g/i.test(file.type);
+  return { dataUrl:cv.toDataURL(jpeg ? 'image/jpeg' : 'image/png', 0.9), natW:t.w, natH:t.h };
+}
+// Centered in the current view, about half its width, sized from the zoom so it lands at a usable scale.
+function refImgDefaultPlacement(natW, natH){
+  const map = refImgEnsureMap();
+  const c = map.getCenter(), size = map.getSize();
+  const pxPerM = refImgPxPerM(map, c);
+  let widthM = 0.5*size.x/pxPerM;
+  const maxH = 0.8*size.y/pxPerM;
+  if(widthM*natH/natW > maxH) widthM = maxH*natW/natH;
+  widthM = Math.max(30, Math.min(2000, widthM));
+  return { centerLat:c.lat, centerLng:c.lng, widthM, heightM:widthM*natH/natW };
+}
+// Dropping onto the image zone: images -> here; a KMZ/KML dropped on the wrong box still goes to the right place.
+function refImgHandleDrop(e){
+  e.preventDefault();
+  const zone = document.getElementById('ref-img-drop-zone');
+  if(zone) zone.classList.remove('drag-over');
+  Array.from(e.dataTransfer.files || []).forEach(f => {
+    if(/\.(kmz|kml)$/i.test(f.name || '')) kmzHandleFile(f); else refImgHandleFile(f);
+  });
+}
+async function refImgHandleFile(file){
+  if(!file) return;
+  if(!refImgIsImageFile(file)){ refImgStatus(`✗ ${file.name}: not a PNG, JPG, WebP or GIF image`, 'err'); return; }
+  if(file.size > 40*1024*1024){ refImgStatus(`✗ ${file.name}: over 40 MB`, 'err'); return; }
+  refImgStatus(`Reading ${file.name}…`);
+  try{
+    const img = await refImgPrepare(file);
+    refImgEnsureMap();
+    const place = refImgDefaultPlacement(img.natW, img.natH);
+    refImgAdd({ name:file.name.replace(/\.[^.]+$/, ''), ...img, ...place }, { select:true });
+    refImgStatus('');   // success needs no message: the image appears, selected, with its toolbar. Clearing also removes the "Reading…" text.
+  }catch(err){
+    refImgStatus(`✗ ${file.name}: ${err.message}`, 'err');
+  }
+}
+
 
 // ── Location map ─────────────────────────────────────────
 let _map = null;
@@ -4616,6 +6431,10 @@ function setMapMode(mode){
   const badge = document.getElementById('map-mode-badge');
   const threeDBtn = document.getElementById('lay3d-toggle-btn');
   if(!badge) return;
+  refImgDeselect();
+  kmzSetBoundaryPickable(mode === 'layout');   // KMZ shapes become pickable as the boundary only on Site Layout
+  _layMapMode = mode;
+  layShadowsSync();                            // the ☀ Shadows button, date/time bar and shadows only exist on Site Layout
 
   if(mode === 'location'){
     badge.textContent = '📍 Location — click to pin';
@@ -4628,6 +6447,7 @@ function setMapMode(mode){
     if(layMeasureCtrl && layMeasureCtrlOnMap){
       try{ layMap.removeControl(layMeasureCtrl); layMeasureCtrlOnMap = false; }catch(e){}
     }
+    layDeselectObstruction();
     if(threeDBtn) threeDBtn.style.display = 'none';
     lay3DForceOff();
   } else if(mode === 'layout'){
@@ -4657,6 +6477,7 @@ function setMapMode(mode){
     if(layMeasureCtrl && layMeasureCtrlOnMap){
       try{ layMap.removeControl(layMeasureCtrl); layMeasureCtrlOnMap = false; }catch(e){}
     }
+    layDeselectObstruction();
     if(threeDBtn) threeDBtn.style.display = (layTableRects && layTableRects.length) || layBessPlacement ? '' : 'none';
   }
 }
@@ -4802,7 +6623,7 @@ function populateRunConfig(){
     ['AC size (POI)', `${v('ac_size').toLocaleString()} kWac`],
     ['Array type', arrayLabels[s('array_type')]||s('array_type')],
     ['Module type', modLabels[s('module_type')]||s('module_type')],
-    ['System losses', `${v('losses')}%`],
+    ['System losses', `${v('losses')}%${layShadeApplied != null ? ` (incl. ${layShadeFmt(layShadeApplied)}% shading from layout check)` : ''}`],
     ['Azimuth', `${layG('lay-azimuth')}°`],
     ['Tilt', layTableType==='FT'?`${layG('lay-tilt')}°`:'N/A (SAT)'],
     ['Bifacial', s('bifacial')==='1'?'Yes':'No'],
@@ -5919,15 +7740,16 @@ function exportProjectJSON(){
     _meta: { tool: 'PV + BESS Optimizer', version: 1, exportedAt: new Date().toISOString() },
     project: { name: proj, sysType: sysType },
     location: { lat: v('lat'), lon: v('lon') },
+    referenceImages: refImgSerialize(),   // placement + the (downscaled) picture itself, so a reload is complete
     pvSystem: {
-      ac_size: v('ac_size'), losses: v('losses'), inv_eff: v('inv_eff'), albedo: v('albedo'),
+      ac_size: v('ac_size'), losses: v('losses'), shadingInLosses: layShadeApplied, inv_eff: v('inv_eff'), albedo: v('albedo'),
       module_type: s('module_type'), array_type: s('array_type'), bifacial: s('bifacial'),
       mod_preset: s('pv2-mod-preset'), mod_wp: v('pv2-mod-wp'), mod_w: v('pv2-mod-w'), mod_h: v('pv2-mod-h'),
       bifaciality: v('pv2-bifaciality'),
     },
     siteLayout: {
       boundary: layBoundaryLatLngs || null,
-      obstructions: layObstructions.map(o => ({ latlngs:o.latlngs, type:o.type, setbackFt:o.setbackFt, name:o.name, isTrees:!!o.isTrees })),
+      obstructions: layObstructions.map(o => ({ latlngs:o.latlngs, type:o.type, setbackFt:o.setbackFt, name:o.name, kind:layObsKind(o), heightFt:layObsKind(o)==='none' ? null : o.heightFt })),
       setbackFt: laySetbackFt,
       tableType: layTableType,
       fillDir: layFillDir,
@@ -5990,7 +7812,8 @@ async function handleProjectFileLoad(file){
     const text = await file.text();
     const data = JSON.parse(text);
     applyProjectData(data);
-    showLoadProjectStatus('Loaded — location, PV system, and site layout restored. Re-enter your API key and re-run the sweep.', 'ok');
+    const nImg = Array.isArray(data.referenceImages) ? data.referenceImages.length : 0;
+    showLoadProjectStatus(`Loaded — location, PV system, site layout${nImg ? ` and ${nImg} reference image${nImg>1?'s':''}` : ''} restored. Re-enter your API key and re-run the sweep.`, 'ok');
   }catch(err){
     showLoadProjectStatus('Could not load project file: ' + err.message);
   }
@@ -6012,9 +7835,15 @@ function applyProjectData(data){
     }
   }
 
+  // Reference images replace whatever is currently loaded (older project files simply don't have the key)
+  if(Array.isArray(data.referenceImages)) refImgRestore(data.referenceImages);
+
   if(data.pvSystem){
     const p = data.pvSystem;
     setVal('ac_size', p.ac_size); setVal('losses', p.losses); setVal('inv_eff', p.inv_eff); setVal('albedo', p.albedo);
+    // How much of the losses value came from the layout's shading check, so Update / Remove stay correct after a reload.
+    layShadeApplied = (typeof p.shadingInLosses === 'number' && isFinite(p.shadingInLosses) && p.shadingInLosses > 0) ? p.shadingInLosses : null;
+    layShadeResult = null; layShadeRenderCard();
     setVal('module_type', p.module_type); setVal('array_type', p.array_type); setVal('bifacial', p.bifacial);
     setVal('pv2-mod-preset', p.mod_preset); setVal('pv2-mod-wp', p.mod_wp); setVal('pv2-mod-w', p.mod_w); setVal('pv2-mod-h', p.mod_h);
     setVal('pv2-bifaciality', p.bifaciality);
@@ -6030,15 +7859,20 @@ function applyProjectData(data){
     // (type, setbackFt, name). Handle both.
     layObstructions = (sl.obstructions || []).map((entry, i) => {
       if(Array.isArray(entry)){
-        return { latlngs:entry, leafletLayer:null, type:'polygon', setbackFt:0, name:`Obstruction ${i+1}`, isTrees:false };
+        return { latlngs:entry, leafletLayer:null, type:'polygon', setbackFt:0, name:`Obstruction ${i+1}`, kind:'none', heightFt:null };
       }
+      const type = entry.type || 'polygon';
+      // 3D shading role: new files carry kind + heightFt; older ones carried a bare isTrees flag (-> tree, default height).
+      const kind = type === 'line' ? 'none' : layObsKindFromSaved(entry);
+      const heightFt = kind === 'none' ? null : layObsHeightFromSaved(entry, kind);
       return {
         latlngs: entry.latlngs || [],
         leafletLayer: null,
-        type: entry.type || 'polygon',
+        type,
         setbackFt: entry.setbackFt || 0,
         name: entry.name || `Obstruction ${i+1}`,
-        isTrees: !!entry.isTrees,
+        kind, heightFt,
+        _heights: kind === 'none' ? {} : { [kind]: heightFt },
       };
     });
     laySetbackFt = sl.setbackFt || 0;
@@ -6148,17 +7982,19 @@ async function exportKMZ(){
       +'<outerBoundaryIs><LinearRing><coordinates>'+coords+'</coordinates></LinearRing></outerBoundaryIs>'
       +'</Polygon></Placemark>';
   });
-  // Obstructions — area and line, trees called out distinctly (green vs red).
+  // Obstructions — area and line; trees (green) and buildings (grey) called out with their 3D height, the rest red.
   // Excludes the auto-generated BESS setback zone, which is derived from
   // equipment placement below, not independent user content.
   layObstructions.filter(o=>!o.isAutoBess).forEach((obs,i)=>{
     if(!obs.latlngs || !obs.latlngs.length) return;
     const label = obs.name || ('Obstruction '+(i+1));
-    const lineColor = obs.isTrees ? 'FF16833e' : 'FF4444ef';
-    const fillColor = obs.isTrees ? '4416833e' : '444444ef';
+    const kind = layObsKind(obs);   // KML colours are aabbggrr
+    const lineColor = kind === 'tree' ? 'FF16833e' : kind === 'building' ? 'FFafa39c' : 'FF4444ef';
+    const fillColor = kind === 'tree' ? '4416833e' : kind === 'building' ? '44afa39c' : '444444ef';
+    const kindTag = kind === 'none' ? '' : ' (' + (kind === 'tree' ? 'Tree' : 'Building') + ', ' + (Math.round(obs.heightFt*10)/10) + ' ft)';
     if(obs.type==='line'){
       const coords=obs.latlngs.map(ll=>ll.lng+','+ll.lat+',0').join(' ');
-      placemarks+='<Placemark><name>'+label+(obs.isTrees?' (Trees)':'')+'</name>'
+      placemarks+='<Placemark><name>'+label+kindTag+'</name>'
         +'<Style><LineStyle><color>'+lineColor+'</color><width>3</width></LineStyle></Style>'
         +'<LineString><altitudeMode>clampToGround</altitudeMode><coordinates>'+coords+'</coordinates></LineString>'
         +'</Placemark>';
@@ -6166,7 +8002,7 @@ async function exportKMZ(){
       if(obs.latlngs.length<3) return;
       const first=obs.latlngs[0];
       const coords=obs.latlngs.map(ll=>ll.lng+','+ll.lat+',0').join(' ')+' '+first.lng+','+first.lat+',0';
-      placemarks+='<Placemark><name>'+label+(obs.isTrees?' (Trees)':'')+'</name>'
+      placemarks+='<Placemark><name>'+label+kindTag+'</name>'
         +'<Style><LineStyle><color>'+lineColor+'</color><width>2</width></LineStyle>'
         +'<PolyStyle><color>'+fillColor+'</color><fill>1</fill><outline>1</outline></PolyStyle></Style>'
         +'<Polygon><altitudeMode>clampToGround</altitudeMode>'
@@ -6303,8 +8139,6 @@ async function exportPDF(){
   const locLabel = document.getElementById('location-label')?.textContent||'';
   // Fallback to PVWatts station info if label not set
   const loc = locLabel || (scen.stationInfo?.city?(scen.stationInfo.city+', '+scen.stationInfo.state):'—');
-  const userObsCount = layObstructions.filter(o=>!o.isAutoBess).length;
-  const treeObsCount = layObstructions.filter(o=>!o.isAutoBess && o.isTrees).length;
   [['Location',loc],['Latitude',v('lat').toFixed(4)+'°'],['Longitude',v('lon').toFixed(4)+'°'],
    ['Boundary area',areaAc],['GCR',(scen.gcr*100).toFixed(1)+'%'],
    ['Pitch',scen.pitchFt?scen.pitchFt.toFixed(1)+' ft':'—'],
@@ -6313,7 +8147,7 @@ async function exportPDF(){
    ['Max strings',layMaxStrings],
    ['Azimuth',layG('lay-azimuth')+'°'],
    isSAT?['Max rotation',layG('lay-maxrot')+'°']:['Tilt',layG('lay-tilt')+'°'],
-   ['Obstructions',userObsCount?`${userObsCount}${treeObsCount?' ('+treeObsCount+' trees)':''}`:'None'],
+   ['Obstructions',layObsCountText(layObstructions)],
   ].forEach((r,i)=>{y=dataRow(r[0],r[1],y,i%2===0);});
   y+=10; checkPage(80);
   // PV system
@@ -6323,7 +8157,7 @@ async function exportPDF(){
   const mh=document.getElementById('pv2-mod-h')?.value||'—';
   [['Module Wp',wp+' W'],['Module size',mw+' × '+mh+' ft'],
    ['AC size (POI)',Math.round(acKW).toLocaleString()+' kWac'],
-   ['System losses',v('losses')+'%'],['Inverter efficiency',v('inv_eff')+'%'],
+   ['System losses',v('losses')+'%'+(layShadeApplied != null ? ' (incl. '+layShadeFmt(layShadeApplied)+'% shading from layout check)' : '')],['Inverter efficiency',v('inv_eff')+'%'],
    ['Albedo',v('albedo')],['Bifacial',s('bifacial')==='1'?'Yes':'No'],
   ].forEach((r,i)=>{y=dataRow(r[0],r[1],y,i%2===0);});
   y+=10; checkPage(100);
@@ -6459,6 +8293,16 @@ const HELP_SECTIONS = {
 
       <h3>Reference layer (KMZ/KML upload)</h3>
       <p>Upload a KMZ or KML file to overlay reference geometry (parcel lines, existing site plans, etc.) on the map in amber, purely for visual reference while you draw your own boundary in Step 3.</p>
+      <h3>Reference images</h3>
+      <p>Use the <strong>Upload reference image</strong> box (or drag an image onto either upload box) for a site plan, survey, or scanned drawing — PNG, JPG, WebP or GIF. It lands in the middle of the map and is selected so you can fit it to the aerial right away:</p>
+      <ul>
+        <li><strong>Move</strong> — drag the image.</li>
+        <li><strong>Scale 1:1</strong> — drag a corner square; the opposite corner stays put and the proportions are kept.</li>
+        <li><strong>Stretch wide/tall</strong> — drag an edge dot to change only the width or only the height.</li>
+        <li><strong>Rotate</strong> — drag the ⟳ handle above the top edge (hold Shift for 15° steps).</li>
+        <li><strong>Exact values</strong> — the toolbar on the map has rotation, width and height in feet (with a Keep proportions option), opacity, and Reset shape to undo any stretching.</li>
+      </ul>
+      <p>Click an image to select it, and click it again, press Esc, or click empty map to finish — that last click only ends editing, it doesn't move the location pin (and neither does dragging a handle). Images that aren't selected never get in the way of panning, so one can stay on the map underneath your boundary while you trace over it on Site Layout. They're saved in the project JSON (large images are reduced to 2048 px first to keep that file a sensible size) but are not included in the KMZ export.</p>
 
       <h3>System type</h3>
       <p>Choose <strong>PV</strong>, <strong>PV + BESS</strong>, or <strong>BESS</strong> — this unlocks the relevant steps and locks the ones that don't apply. PV unlocks PV System; PV+BESS unlocks both PV System and BESS; BESS locks PV System and unlocks BESS only. Financials stays locked in every mode for now.</p>
@@ -6504,7 +8348,17 @@ const HELP_SECTIONS = {
         <li><strong>Line</strong> — an open path (fence lines, ditches, easements). Gets buffered into a corridor based on its setback distance.</li>
       </ul>
       <p>Each obstruction has its own individual <strong>setback</strong> distance in the sidebar list — 0 means use the drawn shape as-is (lines still get a nominal 1ft buffer so they have some physical presence). An amber dashed preview shows the actual exclusion zone being used, which may be larger than what you drew. Click and drag any obstruction directly on the map to reposition it.</p>
+      <p><strong>Reshaping:</strong> click an obstruction to select it — its vertices appear as white handles. Drag a handle to reshape; <strong>right-click a handle</strong> to delete that vertex (areas keep at least 3, lines at least 2); <strong>right-click an edge</strong> to add a vertex exactly on it, then drag it where you want it. Press Esc, click the obstruction again, or click empty map to finish. Each change regenerates the layout once you let go, and a raised obstruction (see below) follows its new shape in the 3D view.</p>
+      <p><strong>3D shading:</strong> set an area obstruction to <strong>🌲 Tree</strong> or <strong>🏢 Building</strong> and give it a height (defaults 40 ft and 25 ft) to raise it in the 3D view and see its shadow as you move the sun. The shading check also counts it. Lines can't be raised.</p>
       <div class="help-tip"><strong>Note:</strong> if BESS equipment is placed (PV+BESS mode), its setback zone shows up here too — as a purple dashed obstruction PV tables automatically avoid. It's managed from the BESS Equipment sub-tab, not this list.</div>
+
+      <h3>Shadows on the map</h3>
+      <p>The <strong>☀ Shadows</strong> button (top-right, under 3D View) shows a date and time slider and draws the <strong>ground shadows</strong> of the tables, BESS equipment, and any obstruction set to Tree or Building. The date and time are shared with the 3D view.</p>
+      <p>To see one row shading the next, use the 3D View. Nothing is drawn when the sun is within 1° of the horizon.</p>
+
+      <h3>Shading loss estimate</h3>
+      <p><strong>☂ Check shading losses</strong> estimates the share of the year's sun lost to shading, from row-to-row shading and from trees, buildings and BESS equipment, using this site's hourly sun from PVWatts (it needs your NREL API key). One click adds it to <strong>System losses</strong>. Checking again and pressing <strong>Update</strong> replaces the earlier amount, and <strong>Remove</strong> takes it back out.</p>
+      <p>It's a simple estimate — it leaves out bypass-diode, diffuse-sky and far-horizon effects — so PVsyst's shading loss will usually be higher. Trackers are assumed to backtrack, so their row shading is close to zero (the 3D view doesn't show backtracking). Check again after changing row spacing, obstructions or BESS; the card tells you when it's out of date.</p>
 
       <h3>Setback (Boundary)</h3>
       <p>Separate from obstruction setbacks — this insets the whole boundary inward by a fixed distance, so you can stay inside it without redrawing. A teal dashed line shows the resulting buildable area. 0 = use the boundary as drawn.</p>
@@ -6540,7 +8394,7 @@ const HELP_SECTIONS = {
 
       <h3>Setback &amp; obstruction geometry method</h3>
       <p>Both the boundary setback and area-obstruction setbacks use the same edge-offset algorithm: every edge of the polygon is moved by the setback distance (inward for the boundary, outward for obstructions), then adjacent offset edges are re-intersected to find the new corners. If a setback is too large for a given shape, the tool automatically falls back to the original, unmodified boundary rather than producing invalid geometry, and shows a warning.</p>
-      <p>Line obstructions use a different method: each segment is buffered into its own rectangle, rather than a true offset-and-intersect corridor. This is a close approximation — the error is on the order of a few feet, well within the tolerance needed for table placement.</p>
+      <p>Line obstructions use a different method: the line is buffered into one connected corridor — a rectangle along each segment, with a rounded join at every bend so there are no gaps on the outside of corners. Every point within the setback distance of the line is excluded, so the clearance is the same distance all the way around a bend (a sharp mitered corner would reach farther than the setback). The free ends of the line stay flat. If the line bends back close to itself, or has very short segments, the preview is drawn as overlapping pieces instead of one outline, but the excluded area is the same.</p>
     `
   },
   sitelayout_bess: {
@@ -6577,12 +8431,13 @@ const HELP_SECTIONS = {
       <ul>
         <li><strong>PV tables</strong> — elevated 6ft, tilted correctly for Fixed Tilt, or dynamically tracking the sun for SAT (see below).</li>
         <li><strong>BESS equipment</strong> — extruded to its real datasheet height, positioned exactly where it's placed on the 2D map.</li>
+        <li><strong>Trees and buildings</strong> — obstructions set to Tree or Building, raised to their height.</li>
         <li><strong>Ground</strong> — real satellite imagery draped over the site, not a flat placeholder.</li>
       </ul>
       <p>Click-drag to orbit, scroll to zoom, right-click-drag to pan.</p>
 
       <h3>Date &amp; time shading</h3>
-      <p>A date picker and hour slider at the bottom of the 3D view drive a real sun-position calculation for your site's actual lat/lon — the directional light moves accordingly, and everything casts and receives shadows: tables shade each other and the ground, and so does BESS equipment. Below the horizon, the light dims instead of disappearing.</p>
+      <p>A date picker and hour slider at the bottom of the 3D view (also available on the flat map via <strong>☀ Shadows</strong>) drive a real sun-position calculation for your site's actual lat/lon — the directional light moves accordingly, and everything casts and receives shadows: tables shade each other and the ground, and so do BESS equipment and any raised trees/buildings. Below the horizon, the light dims instead of disappearing.</p>
       <p><strong>SAT tables actually track</strong> at whatever time you select, rotating toward the sun (clamped to the configured max rotation) rather than sitting flat — a bonus of having real sun-position data available.</p>
 
       <div class="help-tip"><strong>Known limitation:</strong> the ground is a flat plane with real imagery draped on it — no real topography/elevation yet. Table and equipment heights assume flat ground.</div>
@@ -6720,8 +8575,22 @@ function closeHelp(){
     <span id="lay3d-time-label" style="min-width:52px">12:00</span>
     <span id="lay3d-sun-label" style="color:var(--amber);min-width:110px">☀ 45° elev</span>
   </div>
+  <div class="ref-img-toolbar" id="ref-img-toolbar">
+    <span class="rit-name" id="rit-name"></span>
+    <label>Rotation <input type="number" id="rit-rot" step="1" oninput="refImgOnRotInput(this.value)">°</label>
+    <label>Width <input type="number" id="rit-w" step="1" min="1" onchange="refImgOnSizeChange('w',this.value)"> ft</label>
+    <label>Height <input type="number" id="rit-h" step="1" min="1" onchange="refImgOnSizeChange('h',this.value)"> ft</label>
+    <label style="font-weight:400"><input type="checkbox" id="rit-keep" checked onchange="refImgOnKeepChange(this.checked)"> Keep proportions</label>
+    <label>Opacity <input type="range" id="rit-op" min="10" max="100" step="5" oninput="refImgOnOpacity(this.value)"></label>
+    <button onclick="refImgResetShape()" title="Restore the image's original width:height proportions">Reset shape</button>
+    <button onclick="refImgFitView()">Zoom to</button>
+    <button class="rit-danger" onclick="refImgRemoveSelected()">Remove</button>
+    <button class="rit-done" onclick="refImgDeselect()">Done</button>
+    <div class="rit-hint">Drag the image to move · corner squares scale 1:1 · edge dots stretch wide/tall · ⟳ rotates (hold Shift for 15° steps)</div>
+  </div>
   <div class="map-mode-badge" id="map-mode-badge">📍 Location</div>
   <button id="lay3d-toggle-btn" onclick="lay3DToggle()" style="display:none;position:absolute;top:44px;right:12px;z-index:1000;font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:4px;background:rgba(13,15,18,.85);border:1px solid var(--border2);color:var(--text2);cursor:pointer;backdrop-filter:blur(4px)">🧊 3D View</button>
+  <button id="lay-shadow-toggle-btn" onclick="layToggleShadows()" title="Show where tables, BESS equipment and raised trees/buildings cast shadows on the ground" style="display:none;position:absolute;top:80px;right:12px;z-index:1000;font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:4px;background:rgba(13,15,18,.85);border:1px solid var(--border2);color:var(--text2);cursor:pointer;backdrop-filter:blur(4px)">☀ Shadows</button>
 
   <!-- ── Results tray ── -->
   <div id="results-tray">
